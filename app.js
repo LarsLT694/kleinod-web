@@ -142,7 +142,7 @@ document.addEventListener('click', e => {
 });
 function renderList() {
   const items = shown();
-  $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr schon einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
+  $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
   $('count').textContent = `${items.length} von ${PLACES.length} Orten.`;
   $('listTitle').textContent = me ? 'Nach Entfernung' : 'Alle Orte';
   listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
