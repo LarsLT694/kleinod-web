@@ -414,7 +414,7 @@ function start(data) {
   map.touchZoomRotate.disableRotation();
   map.on('style.load', tintStyle);
   DARK.addEventListener('change', () => map.setStyle(STYLE_URL)); // Stil neu laden setzt helle Farben zurück; style.load färbt passend ein
-  map.on('load', () => { $('status').hidden = true; });
+  map.on('load', () => { $('status').hidden = true; document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); }); // zugeklappt starten, sonst verdeckt sie am Telefon Pins und Standort-Knopf
   map.on('error', e => { if (!map.loaded()) $('status').textContent = 'Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.'; console.warn(e && e.error); });
   buildMarkers();
   applyPins();
