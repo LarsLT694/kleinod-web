@@ -26,8 +26,7 @@ function setMenu(open) {
   if (root.classList.contains('menu-open') === open || (open && !PHONE.matches)) return;
   root.classList.toggle('menu-open', open);
   $('menuBtn').setAttribute('aria-expanded', open);
-  $('menuLabel').textContent = open ? 'Schließen' : cat === 'Alle' ? 'Kategorien' : cat;
-  document.querySelectorAll('.side header, .search, main').forEach(el => { el.inert = open; }); // nur Menü und Knopf bedienbar
+  document.querySelectorAll('.side header, .bar, main').forEach(el => { el.inert = open; }); // nur Menü und Knopf bedienbar
   if (open) $('cats').querySelector('[aria-pressed=true]').focus({preventScroll: true}); else $('menuBtn').focus({preventScroll: true});
 }
 PHONE.addEventListener('change', () => setMenu(false));
@@ -40,8 +39,8 @@ function render() {
   const ps = all.filter(p => (cat === 'Alle' || p.cat === cat) && hit(p));
   document.title = 'Kleinod ' + city; $('cityName').textContent = city; $('city').value = city;
   $('catsSec').hidden = $('menuBtn').hidden = !cats.length;
-  $('cats').innerHTML = [{id: 'Alle', icon: 'layout-grid', color: NEUTRAL}, ...cats].map((c, i) =>
-    `<li style="--i:${i}"><button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}">${catIcon(c.icon, c.color)}${esc(c.id)}</button></li>`).join('');
+  $('cats').innerHTML = [{id: 'Alle', icon: 'layout-grid', color: NEUTRAL}, ...cats].map(c =>
+    `<li><button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}">${catIcon(c.icon, c.color)}${esc(c.id)}</button></li>`).join('');
   $('menuLabel').textContent = cat === 'Alle' ? 'Kategorien' : cat;
   $('layout').classList.toggle('searching', !!query);
   $('spotsTitle').textContent = query ? `${ps.length} Treffer` : cat === 'Alle' ? 'Orte' : cat;
@@ -78,8 +77,10 @@ fetch('data/places.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   $('city').innerHTML = data.cities.map(c => `<option>${esc(c.id)}</option>`).join('');
   $('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
   $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.cat; render(); setMenu(false); } });
+  $('menuDone').addEventListener('click', () => setMenu(false));
   $('menuBtn').addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $('catsSec').addEventListener('click', e => { if (e.target === e.currentTarget) setMenu(false); }); // Tipp neben das Fenster schließt
   $('spots').addEventListener('click', e => {
     const b = e.target.closest('[data-save]'); if (!b) return;
     saved.has(b.dataset.save) ? saved.delete(b.dataset.save) : saved.add(b.dataset.save);

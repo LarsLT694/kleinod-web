@@ -14,4 +14,4 @@ button,input{font:inherit;color:inherit}
 .city{position:relative;display:inline-flex;align-items:center;gap:.15em;padding:8px 0;margin:-8px 0;cursor:pointer;color:var(--quiet)}
 .city svg{width:.42em;height:.42em;margin-top:.12em}
 .city select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
-.city:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.city:has(select:focus-visible){outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
