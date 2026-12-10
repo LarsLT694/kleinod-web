@@ -1,0 +1,48 @@
+# Kleinod Düsseldorf
+
+Handverlesene unabhängige Läden, Cafés, Bars und Kunstorte in Düsseldorf, auf einer Karte.
+
+Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-Schritt:
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Aufbau und Gestaltung |
+| `app.js` | Karte, Blatt, Filter, Suche, Merkliste, Standort und Entfernung |
+| `data/places.json` | Die Orte und Kategorien |
+
+## Einen Ort hinzufügen oder ändern
+
+1. `data/places.json` auf GitHub öffnen und auf den Stift klicken.
+2. Einen Eintrag kopieren und anpassen. Alle Felder:
+
+   | Feld | Bedeutung |
+   |---|---|
+   | `id` | Kurzer Name ohne Leerzeichen, z. B. `wyno`. Wird zum Link `…/#wyno` |
+   | `name` | Name des Ortes |
+   | `cat` | Eine der Kategorien: `Shop`, `Coffee`, `Be inspired`, `Eat & Drink`, `Drink`, `Go out` |
+   | `hood` | Viertel |
+   | `why` | Warum hier |
+   | `ec` | `true` für Editor's Choice, sonst `false` |
+   | `addr` | Adresse |
+   | `type` | Art des Ortes |
+   | `ig`, `web` | Links zu Instagram und Website, leer lassen mit `""` |
+   | `lat`, `lon` | Koordinaten. In Google Maps auf den Ort rechtsklicken, die erste Zahl ist `lat`, die zweite `lon` |
+
+3. Auf „Commit changes“ klicken. Nach etwa einer Minute ist der Ort online.
+
+Die Nummer auf der Karte ergibt sich aus der Reihenfolge in der Datei.
+
+## Veröffentlichung
+
+Die Seite läuft über GitHub Pages: Repository → Settings → Pages → Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
+Adresse: https://larslt694.github.io/kleinod-web/
+
+## Technik
+
+- Karte: [MapLibre GL JS](https://maplibre.org/) 4.7.1 mit Kartenkacheln von [OpenFreeMap](https://openfreemap.org/), Daten © OpenStreetMap-Mitwirkende. Kein Konto und kein API-Schlüssel nötig.
+- Standort: Der Browser fragt erst, wenn jemand auf „In der Nähe“ tippt. Die Entfernung wird auf dem Gerät berechnet (Luftlinie, Gehzeit mit Umweg-Faktor 1,25 bei 80 m pro Minute). Der Standort wird nirgends hingeschickt.
+- Bewegung: Das Blatt am Telefon folgt dem Finger 1:1, lässt sich werfen und federt (Federn nach Apples Damping/Response-Modell). Bei „Bewegung reduzieren“ entfallen die Animationen.
+
+## Vor dem öffentlichen Start
+
+- Impressum und Datenschutzerklärung ergänzen (Pflicht für eine öffentliche Website in Deutschland). In die Datenschutzerklärung gehören die Kartenkacheln von OpenFreeMap, die Schriften von Google Fonts und das Skript von unpkg.com, weil dabei die IP-Adresse der Besucher an diese Dienste geht.
