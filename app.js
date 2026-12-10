@@ -71,13 +71,15 @@ function fmtDist(m) {
 let CATS = [], PLACES = [];
 let filter = 'Alle', query = '', current = 0;
 let saved = new Set(store.get('kleinod-saved', []));
+let visited = new Set(store.get('kleinod-visited', []));
 let me = null; // {lat, lon, acc}
 const catColor = id => (CATS.find(c => c.id === id) || {color: '#555'}).color;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const OPTS = () => ['Alle', 'Editor’s Choice', 'Merkliste', ...CATS.map(c => c.id)];
+const OPTS = () => ['Alle', 'Editor’s Choice', 'Merkliste', 'Besucht', ...CATS.map(c => c.id)];
 const matches = p => {
   if (filter === 'Editor’s Choice' && !p.ec) return false;
   if (filter === 'Merkliste' && !saved.has(p.id)) return false;
+  if (filter === 'Besucht' && !visited.has(p.id)) return false;
   if (CATS.some(c => c.id === filter) && p.cat !== filter) return false;
   if (query && !norm([p.name, p.hood, p.cat, p.type, p.addr].join(' ')).includes(norm(query))) return false;
   return true;
@@ -95,6 +97,7 @@ function countFor(id) {
   if (id === 'Alle') return PLACES.length;
   if (id === 'Editor’s Choice') return PLACES.filter(p => p.ec).length;
   if (id === 'Merkliste') return PLACES.filter(p => saved.has(p.id)).length;
+  if (id === 'Besucht') return PLACES.filter(p => visited.has(p.id)).length;
   return PLACES.filter(p => p.cat === id).length;
 }
 function renderChips() {
@@ -107,12 +110,12 @@ function renderList() {
   const items = shown();
   $('count').textContent = `${items.length} von ${PLACES.length} Orten.`;
   $('listTitle').textContent = me ? 'Nach Entfernung' : 'Alle Orte';
-  listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
+  listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
 }
 function renderDetail() {
   const p = shown().find(x => x.n === current);
   if (!p) {
-    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
+    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
     return;
   }
   const rows = [['Adresse', p.addr], p.type ? ['Art', p.type] : null, me ? ['Entfernung', fmtDist(p.dist) + ' zu Fuß'] : null].filter(Boolean);
@@ -121,7 +124,8 @@ function renderDetail() {
     `<a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(p.name + ', ' + p.addr)}" target="_blank" rel="noopener">Route</a>`,
     p.ig ? `<a href="${esc(p.ig)}" target="_blank" rel="noopener">Instagram</a>` : '',
     p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : '',
-    `<button type="button" id="save" aria-pressed="${isSaved}">${isSaved ? 'Gemerkt' : 'Merken'}</button>`
+    `<button type="button" id="save" aria-pressed="${isSaved}">${isSaved ? 'Gemerkt' : 'Merken'}</button>`,
+    `<button type="button" id="visit" aria-pressed="${visited.has(p.id)}">${visited.has(p.id) ? 'Besucht' : 'War ich da'}</button>`
   ].join('');
   detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
     <h2>${esc(p.name)}${p.ec ? '<span class="badge">Editor’s Choice</span>' : ''}</h2></div>
@@ -334,10 +338,10 @@ chips.addEventListener('click', e => {
 });
 listEl.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) select(+b.dataset.n, {reveal: true, fromList: true}); });
 detailEl.addEventListener('click', e => {
-  if (!e.target.closest('#save')) return;
-  const p = byN(current);
-  if (saved.has(p.id)) saved.delete(p.id); else saved.add(p.id);
-  store.set('kleinod-saved', [...saved]);
+  const b = e.target.closest('#save, #visit'); if (!b) return;
+  const p = byN(current), set = b.id === 'save' ? saved : visited;
+  if (set.has(p.id)) set.delete(p.id); else set.add(p.id);
+  store.set(b.id === 'save' ? 'kleinod-saved' : 'kleinod-visited', [...set]);
   fixCurrent(); renderAll();
 });
 $('q').addEventListener('input', e => { query = e.target.value.trim(); fixCurrent(); renderAll(); });
