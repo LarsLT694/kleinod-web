@@ -26,6 +26,7 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
    | `addr` | Adresse |
    | `type` | Art des Ortes |
    | `ig`, `web` | Links zu Instagram und Website, leer lassen mit `""` |
+   | `img` | Optional: Foto, z. B. `img/wyno.jpg`. Datei in den Ordner `img` hochladen, am besten etwa 1200 px breit im Querformat 3:2. Nur eigene Fotos oder mit Erlaubnis |
    | `lat`, `lon` | Koordinaten. In Google Maps auf den Ort rechtsklicken, die erste Zahl ist `lat`, die zweite `lon` |
 
 3. Auf „Commit changes“ klicken. Nach etwa einer Minute ist der Ort online.

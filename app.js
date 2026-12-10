@@ -72,6 +72,7 @@ let CATS = [], PLACES = [];
 let filter = 'Alle', query = '', current = 0;
 let saved = new Set(store.get('kleinod-saved', []));
 let visited = new Set(store.get('kleinod-visited', []));
+const notes = store.get('kleinod-notes', {}); // {id: Text}, nur auf diesem Gerät
 let me = null; // {lat, lon, acc}
 const catColor = id => (CATS.find(c => c.id === id) || {color: '#555'}).color;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -114,6 +115,8 @@ function renderList() {
 }
 function renderDetail() {
   const p = shown().find(x => x.n === current);
+  if (p && document.activeElement && document.activeElement.id === 'note' && detailEl.dataset.n === String(p.n)) return; // nicht neu zeichnen, während jemand schreibt
+  detailEl.dataset.n = p ? p.n : '';
   if (!p) {
     detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
     return;
@@ -129,9 +132,12 @@ function renderDetail() {
   ].join('');
   detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
     <h2>${esc(p.name)}${p.ec ? '<span class="badge">Editor’s Choice</span>' : ''}</h2></div>
-    <div class="body"><p class="why">${esc(p.why)}</p>
+    <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}<p class="why">${esc(p.why)}</p>
     <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
-    <div class="links">${links}</div></div>`;
+    <div class="links">${links}</div>
+    <div class="notes"><label for="note">Deine Notizen</label>
+    <textarea id="note" rows="3" placeholder="Deine Eindrücke, was du gegessen oder entdeckt hast …">${esc(notes[p.id] || '')}</textarea>
+    <small>Nur auf diesem Gerät gespeichert.</small></div></div>`;
 }
 
 // ---------- Karte ----------
@@ -344,6 +350,13 @@ detailEl.addEventListener('click', e => {
   store.set(b.id === 'save' ? 'kleinod-saved' : 'kleinod-visited', [...set]);
   fixCurrent(); renderAll();
 });
+detailEl.addEventListener('input', e => {
+  if (e.target.id !== 'note') return;
+  const id = byN(current).id, t = e.target.value;
+  if (t.trim()) notes[id] = t; else delete notes[id];
+  store.set('kleinod-notes', notes);
+});
+detailEl.addEventListener('focusin', e => { if (e.target.id === 'note' && !WIDE.matches && sheetState.snap !== 'full') setSnap('full'); }); // sonst verdeckt die Tastatur das Feld
 $('q').addEventListener('input', e => { query = e.target.value.trim(); fixCurrent(); renderAll(); });
 window.addEventListener('hashchange', () => { const p = fromHash(); renderAll(); if (p) ensureVisible(p); });
 
