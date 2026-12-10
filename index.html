@@ -45,7 +45,7 @@ button,input{font:inherit;color:inherit}
 .marker{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
 .marker .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font:700 16px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;will-change:transform}
 .marker.sel .pi{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink),0 4px 10px rgba(0,0,0,.3)}
-.marker.off{opacity:.25;pointer-events:none}
+.marker.off{display:none}
 .marker:focus-visible{outline:none}
 .marker:focus-visible .pi{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--me)}
 .me{width:22px;height:22px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);position:relative}
