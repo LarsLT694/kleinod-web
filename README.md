@@ -11,6 +11,15 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 | `base.css`, `tint.js` | Gemeinsame Grundstile und Kartenfarben beider Seiten |
 | `data/places.json` | Die Orte und Kategorien |
 
+## Orte bequem bearbeiten (Pages CMS)
+
+1. [app.pagescms.org](https://app.pagescms.org) öffnen und mit GitHub anmelden.
+2. Beim ersten Mal die GitHub-App für dein Konto installieren und das Repo `kleinod-web` auswählen.
+3. Links „Orte“ öffnen. Jeder Ort ist ein Formular; „Foto“ lädt ein Bild in den Ordner `img` hoch.
+4. Speichern. Das ist ein Commit, nach etwa einer Minute ist die Seite aktuell.
+
+Unter „Vorschläge“ trägst du den Status eingereichter Orte ein. Die Felder stehen in `.pages.yml`; eine neue Stadt oder Kategorie muss dort in der Auswahlliste ergänzt werden.
+
 ## Einen Ort hinzufügen oder ändern
 
 1. `data/places.json` auf GitHub öffnen und auf den Stift klicken.

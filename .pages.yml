@@ -1,0 +1,127 @@
+# Bearbeitungsoberfläche für Pages CMS: https://app.pagescms.org
+# Mit GitHub anmelden, das Repo kleinod-web öffnen, Orte bearbeiten, speichern.
+# Jedes Speichern ist ein Commit; nach etwa einer Minute ist die Seite aktuell.
+
+media:
+  input: img
+  output: img # ohne führenden Schrägstrich, weil die Seite unter /kleinod-web/ liegt
+
+settings:
+  content:
+    merge: true # Städte, Kategorien und andere nicht beschriebene Felder bleiben beim Speichern erhalten
+
+content:
+  - name: orte
+    label: Orte
+    type: file
+    path: data/places.json
+    fields:
+      - name: places
+        label: Orte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} · {city}'
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: id
+            label: Kurzname
+            description: 'Klein, ohne Leerzeichen, z. B. `wyno`. Wird zum Link `…#wyno`. Nach dem Veröffentlichen nicht mehr ändern.'
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z0-9-]+$'
+              message: Nur Kleinbuchstaben, Ziffern und Bindestriche
+          # Neue Städte und Kategorien zuerst in data/places.json anlegen, dann hier ergänzen.
+          - name: city
+            label: Stadt
+            type: select
+            required: true
+            options:
+              values: [Düsseldorf, Köln]
+          - name: cat
+            label: Kategorie
+            type: select
+            required: true
+            options:
+              values: [Shop, Coffee, Be inspired, Eat & Drink, Drink, Go out]
+          - name: hood
+            label: Viertel
+            type: string
+            required: true # die Seite zeigt den Wert immer an
+          - name: why
+            label: Warum hier
+            type: text
+            required: true # die Seite zeigt den Wert immer an
+          - name: ec
+            label: Editor’s Choice
+            type: boolean
+          - name: img
+            label: Foto
+            description: Querformat 3:2, etwa 1200 px breit. Nur eigene Fotos oder mit Erlaubnis.
+            type: image
+            options:
+              extensions: [jpg, jpeg, png, webp]
+              maxsize: 2MB
+          - name: addr
+            label: Adresse
+            type: string
+            required: true # die Seite zeigt den Wert immer an
+          - name: type
+            label: Art
+            type: string
+          - name: ig
+            label: Instagram-Link
+            type: string
+          - name: web
+            label: Website
+            type: string
+          - name: lat
+            label: Breitengrad (lat)
+            description: In Google Maps auf den Ort rechtsklicken, die erste Zahl.
+            type: number
+            required: true
+          - name: lon
+            label: Längengrad (lon)
+            description: Die zweite Zahl.
+            type: number
+            required: true
+
+  - name: vorschlaege
+    label: Vorschläge
+    type: file
+    path: data/submissions.json
+    fields:
+      - name: items
+        label: Entschiedene Vorschläge
+        description: Öffentlich sichtbar. Nur Code, Ortsname und Status eintragen, nie Namen oder E-Mails der Einsender.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{code} · {name} · {status}'
+        fields:
+          - name: code
+            label: Code aus Tally
+            type: string
+            required: true
+          - name: name
+            label: Name des Ortes
+            type: string
+          - name: status
+            label: Status
+            type: select
+            required: true
+            options:
+              values: [eingereicht, angenommen, abgelehnt]
+          - name: besucht
+            label: Besucht
+            type: boolean
+          - name: place
+            label: Kurzname des neuen Ortes
+            description: Optional. Dann erscheint beim Einsender „Ansehen“.
+            type: string
