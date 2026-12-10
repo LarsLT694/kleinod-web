@@ -68,7 +68,7 @@ function fmtDist(m) {
 }
 
 // ---------- Zustand ----------
-let CATS = [], CITIES = [], ALL = [], PLACES = [], city = ''; // PLACES: nur die Orte der gewählten Stadt
+let CATS = [], CITIES = [], ALL = [], PLACES = [], city = '', SUGGEST = ''; // PLACES: nur die Orte der gewählten Stadt
 let filter = 'Alle', query = '', current = 0;
 let saved = new Set(store.get('kleinod-saved', []));
 let visited = new Set(store.get('kleinod-visited', []));
@@ -107,8 +107,11 @@ function renderChips() {
     return `<button class="chip" type="button" data-f="${esc(id)}" aria-pressed="${id === filter}" style="--c:${c ? c.color : 'var(--ink)'}">${c ? '<i></i>' : ''}${esc(id)} <small>${countFor(id)}</small></button>`;
   }).join('');
 }
+// Link zum Vorschlagsformular, mit der Stadt als Parameter; ohne eingetragenen Link kein Knopf
+const suggestLink = () => SUGGEST ? `<a href="${esc(SUGGEST + (SUGGEST.includes('?') ? '&' : '?') + 'stadt=' + encodeURIComponent(city))}" target="_blank" rel="noopener">Ort vorschlagen</a>` : '';
 function renderList() {
   const items = shown();
+  $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr schon einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
   $('count').textContent = `${items.length} von ${PLACES.length} Orten.`;
   $('listTitle').textContent = me ? 'Nach Entfernung' : 'Alle Orte';
   listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
@@ -118,7 +121,8 @@ function renderDetail() {
   if (p && document.activeElement && document.activeElement.id === 'note' && detailEl.dataset.n === String(p.n)) return; // nicht neu zeichnen, während jemand schreibt
   detailEl.dataset.n = p ? p.n : '';
   if (!p) {
-    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${!PLACES.length ? `In ${esc(city)} gibt es noch keine Orte. Sie kommen bald.` : filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
+    const msg = !PLACES.length ? `In ${esc(city)} gibt es noch keine Orte.${SUGGEST ? ' Kennst du einen?' : ' Sie kommen bald.'}` : filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.';
+    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${msg}</p>${!PLACES.length && SUGGEST ? `<div class="links empty-links">${suggestLink()}</div>` : ''}`;
     return;
   }
   const rows = [['Adresse', p.addr], p.type ? ['Art', p.type] : null, me ? ['Entfernung', fmtDist(p.dist) + ' zu Fuß'] : null].filter(Boolean);
@@ -423,6 +427,7 @@ locate.addEventListener('click', () => {
 function start(data) {
   CATS = data.categories;
   CITIES = data.cities;
+  SUGGEST = data.suggest || '';
   ALL = data.places.map(p => Object.assign({}, p));
   $('city').innerHTML = CITIES.map(c => `<option>${esc(c.id)}</option>`).join('');
   setCity(store.get('kleinod-city', CITIES[0].id));

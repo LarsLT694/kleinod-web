@@ -34,6 +34,8 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 
 Die Nummer auf der Karte ergibt sich aus der Reihenfolge in der Datei, je Stadt ab 1.
 
+Den Link zum Vorschlagsformular (Tally) trägst du oben in `data/places.json` bei `suggest` ein, z. B. `"suggest": "https://tally.so/r/abc123"`. Solange dort `""` steht, ist der Knopf „Ort vorschlagen“ ausgeblendet. Die Seite hängt die gewählte Stadt als `?stadt=Köln` an den Link.
+
 Eine neue Stadt kommt in die Liste `cities` oben in `data/places.json`, mit Name und Koordinaten der Stadtmitte (`lat`, `lon`). Danach steht sie in der Auswahl im Titel.
 
 ## Veröffentlichung

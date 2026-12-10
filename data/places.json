@@ -1,5 +1,6 @@
 {
   "updated": "2026-12-10",
+  "suggest": "",
   "cities": [
     {"id": "Düsseldorf", "lat": 51.2277, "lon": 6.7735},
     {"id": "Köln", "lat": 50.9375, "lon": 6.9603}
