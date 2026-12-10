@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kleinod Düsseldorf</title>
 <meta name="description" content="Handverlesene unabhängige Läden, Cafés, Bars und Kunstorte in Düsseldorf, auf einer Karte.">
-<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141c24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
 .top{position:absolute;left:0;right:0;top:0;z-index:3;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
 .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:14px max(3vw,16px) 6px}
-.top h1{margin:0;font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;font-weight:700}
+.top h1{margin:0;font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;font-weight:600}
 .home{text-decoration:none}
 .top h1 span{font-weight:500;color:var(--quiet)}
 .top p{margin:2px 0 0;color:var(--quiet);font-size:0.875rem;font-weight:500}
@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .chip small{font-size:0.8125rem;opacity:.7}
 /* Pins */
 .marker{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
-.marker .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font:700 16px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;will-change:transform}
+.marker .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font:600 16px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;will-change:transform}
 .marker.sel .pi{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink),0 4px 10px rgba(0,0,0,.3)}
 .marker.off{display:none}
 .marker:focus-visible{outline:none}
@@ -58,8 +58,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .head .cat{display:inline-flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600}
 .head .cat i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .head .dist{color:var(--quiet);font-weight:500}
-.head h2{margin:4px 0 0;font-size:1.875rem;line-height:1.08;font-weight:700}
-.badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 .8125rem/1.5 -apple-system,system-ui,sans-serif;letter-spacing:0;vertical-align:middle}
+.head h2{margin:4px 0 0;font-size:1.875rem;line-height:1.08;font-weight:600}
 .body{padding:4px 20px 18px;border-bottom:1px solid var(--line)}
 .photo{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:8px 0 4px;background:var(--line)}
 .notes{margin-top:18px}
@@ -77,7 +76,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .list{list-style:none;margin:0;padding:6px 0}
 .list button{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 20px;background:none;border:0;text-align:left;cursor:pointer;transition:transform .1s ease-out}
 .list button[aria-current=true]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.list .num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:0.9375rem}
+.list .num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--c);color:#fff;font-weight:600;font-size:0.9375rem}
 .list b{display:block;font-weight:600}
 .list span span{display:block;color:var(--quiet);font-size:0.875rem}
 .list em{font-style:normal;font-size:0.875rem;font-weight:600;color:var(--quiet);white-space:nowrap;text-align:right}
@@ -137,7 +136,7 @@ html,body{margin:0;height:100%;overflow:hidden}
     <div class="row">
       <div>
         <h1><a class="home" href="./">Kleinod</a> <label class="city"><span id="cityName">Düsseldorf</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="city" aria-label="Stadt wählen"><option>Düsseldorf</option></select></label></h1>
-        <p><span class="tag">Handverlesene Orte, von Lars kuratiert. </span><span id="count"></span></p>
+        <p><span class="tag">Handverlesene Orte, von Lars kuratiert · </span><span id="count"></span></p>
       </div>
       <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ort oder Viertel suchen" aria-label="Ort oder Viertel suchen" autocomplete="off"></label>
     </div>

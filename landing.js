@@ -15,12 +15,12 @@ function render() {
   $('catsSec').hidden = !cats.length;
   $('cats').innerHTML = cats.map(c => {
     const n = ps.filter(p => p.cat === c.id).length;
-    return `<a class="tile cat" href="karte.html?f=${encodeURIComponent(c.id)}" style="--c:${c.color}"><i></i><b>${esc(c.id)}</b><span>${n} ${n === 1 ? 'Ort' : 'Orte'}</span></a>`;
+    return `<a class="chip" href="karte.html?f=${encodeURIComponent(c.id)}" style="--c:${c.color}"><i></i>${esc(c.id)} <small>${n}<span class="vh"> ${n === 1 ? 'Ort' : 'Orte'}</span></small></a>`;
   }).join('');
   const color = id => (data.categories.find(c => c.id === id) || {color: '#555'}).color;
   $('spots').innerHTML = ps.length ? ps.map((p, i) => `<a class="tile spot" href="karte.html#${esc(p.id)}" style="--c:${color(p.cat)}">
-      <span class="pic">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="num">${i + 1}</span>`}</span>
-      <span class="txt"><b>${esc(p.name)}</b><span class="meta">${esc(p.cat)} · ${esc(p.hood)}</span><span class="why">${esc(p.why)}</span></span></a>`).join('')
+      ${p.img ? `<img class="pic" src="${esc(p.img)}" alt="" loading="lazy">` : ''}
+      <span class="txt"><span class="hd"><span class="num">${i + 1}</span><b>${esc(p.name)}</b></span><span class="meta">${esc(p.cat)} · ${esc(p.hood)}</span><span class="why">${esc(p.why)}</span></span></a>`).join('')
     : `<p class="empty">In ${esc(city)} gibt es noch keine Orte.</p>`;
   if (!map) return;
   dots.forEach(d => d.remove());

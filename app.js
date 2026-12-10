@@ -76,7 +76,8 @@ const notes = store.get('kleinod-notes', {}); // {id: Text}, nur auf diesem Ger�
 let me = null; // {lat, lon, acc}
 const catColor = id => (CATS.find(c => c.id === id) || {color: '#555'}).color;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const OPTS = () => ['Alle', 'Editor’s Choice', 'Merkliste', 'Besucht', ...CATS.map(c => c.id)];
+// Editor’s Choice nur als Filter, wenn er etwas aussortiert
+const OPTS = () => ['Alle', ...(PLACES.some(p => p.ec) && PLACES.some(p => !p.ec) ? ['Editor’s Choice'] : []), 'Merkliste', 'Besucht', ...CATS.map(c => c.id)];
 const matches = p => {
   if (filter === 'Editor’s Choice' && !p.ec) return false;
   if (filter === 'Merkliste' && !saved.has(p.id)) return false;
@@ -143,7 +144,7 @@ document.addEventListener('click', e => {
 function renderList() {
   const items = shown();
   $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
-  $('count').textContent = `${items.length} von ${PLACES.length} Orten.`;
+  $('count').textContent = `${items.length} von ${PLACES.length} Orten`;
   $('listTitle').textContent = me ? 'Nach Entfernung' : 'Alle Orte';
   listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
 }
@@ -168,8 +169,8 @@ function renderDetail() {
     `<button type="button" id="save" aria-pressed="${isSaved}">${isSaved ? 'Gemerkt' : 'Merken'}</button>`,
     `<button type="button" id="visit" aria-pressed="${visited.has(p.id)}">${visited.has(p.id) ? 'Besucht' : 'War ich da'}</button>`
   ].join('');
-  detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
-    <h2>${esc(p.name)}${p.ec ? '<span class="badge">Editor’s Choice</span>' : ''}</h2></div>
+  detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${p.ec ? ' · Editor’s Choice' : ''}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
+    <h2>${esc(p.name)}</h2></div>
     <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}<p class="why">${esc(p.why)}</p>
     <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>
     <div class="links">${links}</div>
@@ -350,6 +351,7 @@ function setCity(c) {
   PLACES = ALL.filter(p => p.city === city);
   PLACES.forEach((p, i) => { p.n = i + 1; }); // Nummern zählen je Stadt ab 1
   current = PLACES.length ? PLACES[0].n : 0;
+  if (!OPTS().includes(filter)) filter = 'Alle';
   $('city').value = city; $('cityName').textContent = city; document.title = 'Kleinod ' + city;
   if (map) { Object.keys(markers).forEach(n => { markers[n].remove(); delete markers[n]; }); buildMarkers(); applyPins(); }
 }

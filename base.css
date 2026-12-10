@@ -1,10 +1,11 @@
 /* Gemeinsame Grundstile für Startseite und Karte */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14181c,#eef2f5);--quiet:light-dark(#5b6670,#9aa7b2);--line:light-dark(#e3e7ea,#2a3846);--paper:light-dark(#f6f4ee,#141c24);--panel:light-dark(#ffffff,#1a2633);--sel:light-dark(#14181c,#eef2f5);--glass:light-dark(rgba(255,255,255,.74),rgba(18,27,36,.74));--me:#0a84ff;--safe-b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161513);--ink:light-dark(#1f1b16,#efe9de);--quiet:light-dark(#5e554a,#aaa398);--line:light-dark(#e6e0d5,#2b2825);--paper:light-dark(#f7f4ee,#161513);--panel:light-dark(#ffffff,#1c1a18);--sel:light-dark(#1f1b16,#efe9de);--glass:light-dark(rgba(253,251,247,.74),rgba(28,26,24,.74));--me:#0a84ff;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--paper);color:var(--ink);font:1rem/1.55 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 /* iOS: Grundgröße folgt der Textgröße in den Einstellungen (Dynamic Type) */
 @supports (font:-apple-system-body) and (-webkit-touch-callout:none){html{font:-apple-system-body}}
-h1,h2,.num{font-family:"Familjen Grotesk",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,.num{font-family:"Familjen Grotesk",-apple-system,system-ui,sans-serif}
+h1,h2{letter-spacing:-.02em}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
