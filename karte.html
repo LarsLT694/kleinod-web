@@ -22,6 +22,12 @@ html,body{margin:0;height:100%;overflow:hidden}
 .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:14px max(3vw,16px) 6px}
 .top h1{margin:0;font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;font-weight:600}
 .home{text-decoration:none}
+.titlebox{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+.titlebox p{grid-column:2}
+.back{grid-row:1 / span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);transition:transform .1s ease-out}
+.back svg{width:22px;height:22px}
+.back:active{transform:scale(.94)}
+@media (hover:hover){.back:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}}
 .top h1 span{font-weight:500;color:var(--quiet)}
 .top p{margin:2px 0 0;color:var(--quiet);font-size:0.875rem;font-weight:500}
 .search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);width:min(100%,280px)}
@@ -133,7 +139,8 @@ html,body{margin:0;height:100%;overflow:hidden}
   <p class="status" id="status">Karte wird geladen …</p>
   <header class="top glass" id="top">
     <div class="row">
-      <div>
+      <div class="titlebox">
+        <a class="back" href="./" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <h1><a class="home" href="./">Kleinod</a> <label class="city"><span id="cityName">Düsseldorf</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="city" aria-label="Stadt wählen"><option>Düsseldorf</option></select></label></h1>
         <p><span class="tag">Handverlesene Orte, von Lars kuratiert · </span><span id="count"></span></p>
       </div>
