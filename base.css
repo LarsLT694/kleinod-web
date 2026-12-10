@@ -1,0 +1,14 @@
+/* Gemeinsame Grundstile für Startseite und Karte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14181c,#eef2f5);--quiet:light-dark(#5b6670,#9aa7b2);--line:light-dark(#e3e7ea,#2a3846);--paper:light-dark(#f6f4ee,#141c24);--panel:light-dark(#ffffff,#1a2633);--sel:light-dark(#14181c,#eef2f5);--glass:light-dark(rgba(255,255,255,.74),rgba(18,27,36,.74));--me:#0a84ff;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:1rem/1.55 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+/* iOS: Grundgröße folgt der Textgröße in den Einstellungen (Dynamic Type) */
+@supports (font:-apple-system-body) and (-webkit-touch-callout:none){html{font:-apple-system-body}}
+h1,h2,.num{font-family:"Familjen Grotesk",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.city{position:relative;display:inline-flex;align-items:center;gap:.15em;padding:8px 0;margin:-8px 0;cursor:pointer;color:var(--quiet)}
+.city svg{width:.42em;height:.42em;margin-top:.12em}
+.city select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.city:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}

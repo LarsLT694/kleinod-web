@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kleinod Düsseldorf</title>
+<meta name="description" content="Handverlesene unabhängige Läden, Cafés, Bars und Kunstorte in Düsseldorf, auf einer Karte.">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141c24" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+.app{position:relative;height:100%;overflow:hidden}
+#map{position:absolute;inset:0;background:var(--paper)}
+.status[hidden]{display:none}
+.status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--quiet);pointer-events:none}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.top{position:absolute;left:0;right:0;top:0;z-index:3;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:14px max(3vw,16px) 6px}
+.top h1{margin:0;font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;font-weight:700}
+.home{text-decoration:none}
+.top h1 span{font-weight:500;color:var(--quiet)}
+.top p{margin:2px 0 0;color:var(--quiet);font-size:0.875rem;font-weight:500}
+.search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);width:min(100%,280px)}
+.search input{border:0;background:none;outline:none;width:100%;font-size:max(1rem,16px)}
+.search:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px max(3vw,16px) 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;font-size:0.9375rem;font-weight:500;white-space:nowrap;transition:transform .1s ease-out}
+.chip:active,.links a:active,.links button:active,.list button:active,.locate:active{transform:scale(.96)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.chip small{font-size:0.8125rem;opacity:.7}
+/* Pins */
+.marker{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.marker .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font:700 16px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;will-change:transform}
+.marker.sel .pi{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink),0 4px 10px rgba(0,0,0,.3)}
+.marker.off{display:none}
+.marker:focus-visible{outline:none}
+.marker:focus-visible .pi{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--me)}
+.me{width:22px;height:22px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);position:relative}
+.me::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:color-mix(in srgb,var(--me) 22%,transparent);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+/* Standort-Knopf */
+.locate{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;font-size:0.9375rem;font-weight:600;transition:transform .1s ease-out}
+.locate svg{width:20px;height:20px;flex:none}
+.locate[data-state=active]{color:var(--me)}
+.locate[data-state=searching] svg{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+/* Blatt / Panel */
+.sheet{position:absolute;z-index:4;display:flex;flex-direction:column;box-shadow:0 -2px 30px rgba(0,0,0,.14);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.grab{display:none}
+.scroller{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--safe-b)}
+.head{padding:16px 20px 4px}
+.head .cat{display:inline-flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600}
+.head .cat i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.head .dist{color:var(--quiet);font-weight:500}
+.head h2{margin:4px 0 0;font-size:1.875rem;line-height:1.08;font-weight:700}
+.badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 .8125rem/1.5 -apple-system,system-ui,sans-serif;letter-spacing:0;vertical-align:middle}
+.body{padding:4px 20px 18px;border-bottom:1px solid var(--line)}
+.photo{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:8px 0 4px;background:var(--line)}
+.notes{margin-top:18px}
+.notes label{display:block;margin-bottom:6px;font-size:.875rem;font-weight:600;color:var(--quiet)}
+.notes textarea{display:block;width:100%;min-height:5.5rem;padding:10px 14px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:inherit;font-size:max(1rem,16px);line-height:1.45;resize:vertical}
+.notes small{display:block;margin-top:6px;color:var(--quiet);font-size:.8125rem}
+.why{font-size:1.0625rem;margin:8px 0 12px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-size:0.9375rem;margin:0}
+.meta dt{color:var(--quiet)}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);text-decoration:none;font-weight:600;font-size:0.9375rem;cursor:pointer;transition:transform .1s ease-out}
+.links button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px 0;font-size:0.875rem;font-weight:600;color:var(--quiet)}
+.list{list-style:none;margin:0;padding:6px 0}
+.list button{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 20px;background:none;border:0;text-align:left;cursor:pointer;transition:transform .1s ease-out}
+.list button[aria-current=true]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.list .num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:0.9375rem}
+.list b{display:block;font-weight:600}
+.list span span{display:block;color:var(--quiet);font-size:0.875rem}
+.list em{font-style:normal;font-size:0.875rem;font-weight:600;color:var(--quiet);white-space:nowrap;text-align:right}
+.suggest:not(:empty){padding:16px 20px 4px;border-top:1px solid var(--line)}
+.suggest p{margin:0 0 10px;font-weight:600}
+.suggest .links{margin:0}
+.mine:not(:empty){padding:16px 20px 4px}
+.mine h3{margin:0 0 6px;font-size:1rem}
+.mine ul{list-style:none;margin:0;padding:0}
+.mine li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine li>span{flex:1 1 12rem}
+.mine li b{display:block;font-weight:600}
+.mine li span span{display:block;color:var(--quiet);font-size:.875rem}
+.mine em{font-style:normal;font-size:.875rem;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mine em[data-st=angenommen]{background:color-mix(in srgb,#13867a 18%,transparent)}
+.mine em[data-st=abgelehnt]{background:color-mix(in srgb,#b3263e 14%,transparent)}
+.mine a,.mine button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;font:inherit;font-size:.875rem;font-weight:600;color:var(--quiet);cursor:pointer}
+.mine .hint{margin:8px 0 0;color:var(--quiet);font-size:.8125rem}
+.empty-links{margin:0;padding:0 20px 16px}
+.empty{padding:16px 20px;color:var(--quiet);margin:0}
+.msg{margin:10px 20px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:0.875rem}
+.note{margin:0;padding:12px 20px 24px;color:var(--quiet);font-size:0.8125rem}
+.maplibregl-ctrl-attrib{font-size:11px}
+.maplibregl-ctrl-attrib.maplibregl-compact{background:var(--panel);color:var(--ink)}
+@media (prefers-color-scheme:dark){.maplibregl-ctrl-attrib-button{filter:invert(1)}}
+@media (hover:hover){.chip:not([aria-pressed=true]):hover,.list button:hover,.links a:hover,.links button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 10%,var(--panel))}}
+@media(min-width:761px){
+.sheet{right:16px;bottom:16px;width:380px;border-radius:20px;overflow:hidden}
+.locate{right:412px;bottom:28px}
+.maplibregl-ctrl-bottom-right{right:404px}
+}
+@media(max-width:760px){
+.sheet{left:0;right:0;bottom:0;top:52px;border-radius:20px 20px 0 0;border-bottom:0;touch-action:none;will-change:transform}
+.grab{display:block;width:100%;padding:8px 0 4px;border:0;background:none;cursor:grab}
+.grab span{display:block;width:40px;height:5px;margin:0 auto;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.scroller{overflow-y:hidden}
+.sheet.full .scroller{overflow-y:auto;touch-action:pan-y}
+.head{padding-top:10px}
+.search{width:100%}
+.row{padding-top:10px}
+.tag{display:none}
+.top h1{font-size:1.75rem}
+.locate{right:12px;top:calc(var(--hh,180px) + 12px);width:44px;padding:0;justify-content:center;border-radius:50%}
+.locate span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.maplibregl-ctrl-bottom-right{bottom:auto;right:auto;left:0;top:calc(var(--hh,180px) + 4px)}
+}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.glass{background:var(--bg)}.sheet,.top{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.chip,.links a,.links button,.list button,.locate,.marker{transition:none}.chip:active,.links a:active,.links button:active,.list button:active,.locate:active{transform:none}.me::before,.locate svg{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="map" aria-label="Karte mit den ausgewählten Orten"></div>
+  <p class="status" id="status">Karte wird geladen …</p>
+  <header class="top glass" id="top">
+    <div class="row">
+      <div>
+        <h1><a class="home" href="./">Kleinod</a> <label class="city"><span id="cityName">Düsseldorf</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="city" aria-label="Stadt wählen"><option>Düsseldorf</option></select></label></h1>
+        <p><span class="tag">Handverlesene Orte, von Lars kuratiert. </span><span id="count"></span></p>
+      </div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ort oder Viertel suchen" aria-label="Ort oder Viertel suchen" autocomplete="off"></label>
+    </div>
+    <nav class="chips" id="chips" aria-label="Kategorien"></nav>
+  </header>
+  <button class="locate glass" id="locate" type="button" data-state="idle" aria-label="Meinen Standort zeigen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3 3 7.5z" fill="currentColor"/></svg><span id="locateLabel">In der Nähe</span>
+  </button>
+  <aside class="sheet glass" id="sheet" aria-label="Ort und Liste">
+    <button class="grab" id="grab" type="button" aria-label="Liste vergrößern"><span></span></button>
+    <div class="scroller" id="scroller">
+      <section id="detail" aria-live="polite"></section>
+      <div id="locmsg"></div>
+      <div class="listhead"><span id="listTitle">Alle Orte</span></div>
+      <ul class="list" id="list"></ul>
+      <div class="suggest" id="suggest"></div>
+      <section class="mine" id="mine" aria-live="polite"></section>
+      <p class="note">Entfernungen sind Luftlinie, die Gehzeit ist geschätzt. Dein Standort bleibt auf deinem Gerät. Kartendaten © OpenStreetMap-Mitwirkende, Karte von OpenFreeMap.</p>
+    </div>
+  </aside>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="tint.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

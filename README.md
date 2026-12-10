@@ -6,8 +6,9 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Aufbau und Gestaltung |
-| `app.js` | Karte, Blatt, Filter, Suche, Merkliste, Standort und Entfernung |
+| `index.html`, `landing.js` | Startseite: Kartenvorschau, Kategorien und Orte als Kacheln |
+| `karte.html`, `app.js` | Karte, Blatt, Filter, Suche, Merkliste, Standort und Entfernung |
+| `base.css`, `tint.js` | Gemeinsame Grundstile und Kartenfarben beider Seiten |
 | `data/places.json` | Die Orte und Kategorien |
 
 ## Einen Ort hinzufügen oder ändern
