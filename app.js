@@ -68,7 +68,7 @@ function fmtDist(m) {
 }
 
 // ---------- Zustand ----------
-let CATS = [], PLACES = [];
+let CATS = [], CITIES = [], ALL = [], PLACES = [], city = ''; // PLACES: nur die Orte der gewählten Stadt
 let filter = 'Alle', query = '', current = 0;
 let saved = new Set(store.get('kleinod-saved', []));
 let visited = new Set(store.get('kleinod-visited', []));
@@ -118,7 +118,7 @@ function renderDetail() {
   if (p && document.activeElement && document.activeElement.id === 'note' && detailEl.dataset.n === String(p.n)) return; // nicht neu zeichnen, während jemand schreibt
   detailEl.dataset.n = p ? p.n : '';
   if (!p) {
-    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
+    detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${!PLACES.length ? `In ${esc(city)} gibt es noch keine Orte. Sie kommen bald.` : filter === 'Merkliste' && !query ? 'Noch nichts gemerkt. Öffne einen Ort und tippe auf „Merken“.' : filter === 'Besucht' && !query ? 'Noch nichts besucht. Öffne einen Ort und tippe auf „War ich da“.' : 'Für diese Auswahl gibt es keine Orte.'}</p>`;
     return;
   }
   const rows = [['Adresse', p.addr], p.type ? ['Art', p.type] : null, me ? ['Entfernung', fmtDist(p.dist) + ' zu Fuß'] : null].filter(Boolean);
@@ -181,6 +181,7 @@ function padding(sheetY) {
 function fitAll(instant) {
   if (!map) return;
   const items = shown().length ? shown() : PLACES;
+  if (!items.length) { const c = CITIES.find(x => x.id === city); map.easeTo({center: [c.lon, c.lat], zoom: 13, duration: instant || RM.matches ? 0 : 700}); return; }
   const b = new maplibregl.LngLatBounds();
   items.forEach(p => b.extend([p.lon, p.lat]));
   map.fitBounds(b, {padding: padding(WIDE.matches ? undefined : sheetState.snaps.peek), maxZoom: 16, duration: instant || RM.matches ? 0 : 700});
@@ -330,8 +331,18 @@ function select(n, o) {
   const p = byN(n);
   if (p && location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
 }
+function setCity(c) {
+  city = CITIES.some(x => x.id === c) ? c : CITIES[0].id;
+  store.set('kleinod-city', city);
+  PLACES = ALL.filter(p => p.city === city);
+  PLACES.forEach((p, i) => { p.n = i + 1; }); // Nummern zählen je Stadt ab 1
+  current = PLACES.length ? PLACES[0].n : 0;
+  $('city').value = city; $('cityName').textContent = city; document.title = 'Kleinod ' + city;
+  if (map) { Object.keys(markers).forEach(n => { markers[n].remove(); delete markers[n]; }); buildMarkers(); applyPins(); }
+}
 function fromHash() {
-  const p = PLACES.find(x => '#' + x.id === location.hash);
+  const p = ALL.find(x => '#' + x.id === location.hash);
+  if (p && p.city !== city) setCity(p.city);
   if (p) { if (!matches(p)) { filter = 'Alle'; query = ''; $('q').value = ''; } current = p.n; }
   return p;
 }
@@ -357,6 +368,11 @@ detailEl.addEventListener('input', e => {
   store.set('kleinod-notes', notes);
 });
 detailEl.addEventListener('focusin', e => { if (e.target.id === 'note' && !WIDE.matches && sheetState.snap !== 'full') setSnap('full'); }); // sonst verdeckt die Tastatur das Feld
+$('city').addEventListener('change', e => {
+  setCity(e.target.value);
+  history.replaceState(null, '', location.pathname + location.search); // alter Ort gehört nicht zur neuen Stadt
+  fixCurrent(); renderAll(); fitAll();
+});
 $('q').addEventListener('input', e => { query = e.target.value.trim(); fixCurrent(); renderAll(); });
 window.addEventListener('hashchange', () => { const p = fromHash(); renderAll(); if (p) ensureVisible(p); });
 
@@ -365,7 +381,7 @@ let watchId = null, firstFix = true;
 function setLocMsg(text) { $('locmsg').innerHTML = text ? `<p class="msg">${esc(text)}</p>` : ''; if (!WIDE.matches) layoutSheet(); }
 function onPosition(pos) {
   me = {lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy};
-  PLACES.forEach(p => { p.dist = distance(me, p); });
+  ALL.forEach(p => { p.dist = distance(me, p); }); // alle Städte, damit ein Stadtwechsel gleich sortiert ist
   locate.dataset.state = 'active';
   $('locateLabel').textContent = 'Mein Standort';
   if (!meMarker) {
@@ -373,7 +389,7 @@ function onPosition(pos) {
     meMarker = new maplibregl.Marker({element: el, anchor: 'center'}).setLngLat([me.lon, me.lat]).addTo(map);
   } else meMarker.setLngLat([me.lon, me.lat]);
   const nearest = Math.min(...PLACES.map(p => p.dist));
-  setLocMsg(nearest > 20000 ? `Du bist gerade ${fmtDist(nearest)} vom nächsten Ort entfernt. Die Liste ist trotzdem nach Entfernung sortiert.` : '');
+  setLocMsg(PLACES.length && nearest > 20000 ? `Du bist gerade ${fmtDist(nearest)} vom nächsten Ort entfernt. Die Liste ist trotzdem nach Entfernung sortiert.` : '');
   if (firstFix) {
     firstFix = false;
     const items = shown();
@@ -406,10 +422,12 @@ locate.addEventListener('click', () => {
 // ---------- Start ----------
 function start(data) {
   CATS = data.categories;
-  PLACES = data.places.map((p, i) => Object.assign({}, p, {n: i + 1}));
+  CITIES = data.cities;
+  ALL = data.places.map(p => Object.assign({}, p));
+  $('city').innerHTML = CITIES.map(c => `<option>${esc(c.id)}</option>`).join('');
+  setCity(store.get('kleinod-city', CITIES[0].id));
   filter = store.get('kleinod-filter', 'Alle');
   if (!OPTS().includes(filter)) filter = 'Alle';
-  current = PLACES[0].n;
   const startPlace = fromHash();
   fixCurrent();
   renderChips(); renderList(); renderDetail();
@@ -423,12 +441,12 @@ function start(data) {
   }
   map = new maplibregl.Map({
     container: 'map', style: STYLE_URL,
-    bounds: [[Math.min(...PLACES.map(p => p.lon)), Math.min(...PLACES.map(p => p.lat))], [Math.max(...PLACES.map(p => p.lon)), Math.max(...PLACES.map(p => p.lat))]],
-    fitBoundsOptions: {padding: padding(WIDE.matches ? undefined : sheetState.snaps.peek), maxZoom: 16},
+    center: [CITIES.find(c => c.id === city).lon, CITIES.find(c => c.id === city).lat], zoom: 13,
     attributionControl: {compact: true},
     dragRotate: false, pitchWithRotate: false, maxZoom: 19, minZoom: 10
   });
   map.touchZoomRotate.disableRotation();
+  fitAll(true);
   map.on('style.load', tintStyle);
   DARK.addEventListener('change', () => map.setStyle(STYLE_URL)); // Stil neu laden setzt helle Farben zurück; style.load färbt passend ein
   map.on('load', () => { $('status').hidden = true; document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); }); // zugeklappt starten, sonst verdeckt sie am Telefon Pins und Standort-Knopf

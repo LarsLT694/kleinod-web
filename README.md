@@ -18,6 +18,7 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
    | Feld | Bedeutung |
    |---|---|
    | `id` | Kurzer Name ohne Leerzeichen, z. B. `wyno`. Wird zum Link `…/#wyno` |
+   | `city` | Stadt, wie sie oben in `cities` steht, z. B. `Düsseldorf` |
    | `name` | Name des Ortes |
    | `cat` | Eine der Kategorien: `Shop`, `Coffee`, `Be inspired`, `Eat & Drink`, `Drink`, `Go out` |
    | `hood` | Viertel |
@@ -31,7 +32,9 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 
 3. Auf „Commit changes“ klicken. Nach etwa einer Minute ist der Ort online.
 
-Die Nummer auf der Karte ergibt sich aus der Reihenfolge in der Datei.
+Die Nummer auf der Karte ergibt sich aus der Reihenfolge in der Datei, je Stadt ab 1.
+
+Eine neue Stadt kommt in die Liste `cities` oben in `data/places.json`, mit Name und Koordinaten der Stadtmitte (`lat`, `lon`). Danach steht sie in der Auswahl im Titel.
 
 ## Veröffentlichung
 

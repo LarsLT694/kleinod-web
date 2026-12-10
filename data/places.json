@@ -1,5 +1,9 @@
 {
   "updated": "2026-12-10",
+  "cities": [
+    {"id": "Düsseldorf", "lat": 51.2277, "lon": 6.7735},
+    {"id": "Köln", "lat": 50.9375, "lon": 6.9603}
+  ],
   "categories": [
     {"id": "Shop", "color": "#13867a"},
     {"id": "Coffee", "color": "#a8741a"},
@@ -9,11 +13,11 @@
     {"id": "Go out", "color": "#c2187a"}
   ],
   "places": [
-    {"id": "chic", "name": "chic cuisine&bar", "cat": "Eat & Drink", "hood": "Flingern", "why": "Small plates, gute Weinauswahl, Sharing concept", "ec": true, "addr": "Birkenstraße 49, 40233 Düsseldorf", "type": "Restaurant, Bar", "ig": "https://www.instagram.com/chic.duesseldorf/", "web": "https://chic-duesseldorf.de", "lat": 51.22701, "lon": 6.80267},
-    {"id": "velvet", "name": "Velvet", "cat": "Coffee", "hood": "Stadtmitte", "why": "Schönes Café, Düsseldorfer Legende, Apfelpfannkuchen & Griechischer Bergtee", "ec": true, "addr": "Stresemannstraße 8, 40210 Düsseldorf", "type": "Café, Cocktailbar", "ig": "https://www.instagram.com/velvet__collective/", "web": "", "lat": 51.22157, "lon": 6.78398},
-    {"id": "kunstpalast", "name": "Kunstpalast", "cat": "Be inspired", "hood": "Pempelfort", "why": "Kunst", "ec": true, "addr": "Ehrenhof 4-5, 40479 Düsseldorf", "type": "Kunstmuseum, Galerie", "ig": "https://www.instagram.com/kunstpalast/", "web": "https://www.kunstpalast.de/", "lat": 51.23499, "lon": 6.77289},
-    {"id": "wyno", "name": "Wyno Bar", "cat": "Drink", "hood": "Flingern", "why": "Inhaber geführt, gute schöne Weinauswahl für großes und kleines Geld", "ec": true, "addr": "Ackerstraße 49, 40233 Düsseldorf", "type": "Weinbar", "ig": "https://www.instagram.com/wyno.weinbar/", "web": "", "lat": 51.22667, "lon": 6.79991},
-    {"id": "kuerzer", "name": "Kürzer", "cat": "Go out", "hood": "Altstadt", "why": "Legendäre Altbiernächte", "ec": true, "addr": "Kurze Straße 20, 40213 Düsseldorf", "type": "Kneipe, Brauerei", "ig": "https://www.instagram.com/brauerei_kuerzer/", "web": "https://www.brauerei-kuerzer.de/", "lat": 51.22703, "lon": 6.77337},
-    {"id": "theqool", "name": "theqool", "cat": "Shop", "hood": "Carlstadt", "why": "Schöne Auswahl an Kleidung, Wohnung", "ec": true, "addr": "Haroldstraße 14, 40213 Düsseldorf", "type": "Concept Store", "ig": "https://www.instagram.com/theqool/", "web": "https://theqool.de/", "lat": 51.21929, "lon": 6.77166}
+    {"id": "chic", "city": "Düsseldorf", "name": "chic cuisine&bar", "cat": "Eat & Drink", "hood": "Flingern", "why": "Small plates, gute Weinauswahl, Sharing concept", "ec": true, "addr": "Birkenstraße 49, 40233 Düsseldorf", "type": "Restaurant, Bar", "ig": "https://www.instagram.com/chic.duesseldorf/", "web": "https://chic-duesseldorf.de", "lat": 51.22701, "lon": 6.80267},
+    {"id": "velvet", "city": "Düsseldorf", "name": "Velvet", "cat": "Coffee", "hood": "Stadtmitte", "why": "Schönes Café, Düsseldorfer Legende, Apfelpfannkuchen & Griechischer Bergtee", "ec": true, "addr": "Stresemannstraße 8, 40210 Düsseldorf", "type": "Café, Cocktailbar", "ig": "https://www.instagram.com/velvet__collective/", "web": "", "lat": 51.22157, "lon": 6.78398},
+    {"id": "kunstpalast", "city": "Düsseldorf", "name": "Kunstpalast", "cat": "Be inspired", "hood": "Pempelfort", "why": "Kunst", "ec": true, "addr": "Ehrenhof 4-5, 40479 Düsseldorf", "type": "Kunstmuseum, Galerie", "ig": "https://www.instagram.com/kunstpalast/", "web": "https://www.kunstpalast.de/", "lat": 51.23499, "lon": 6.77289},
+    {"id": "wyno", "city": "Düsseldorf", "name": "Wyno Bar", "cat": "Drink", "hood": "Flingern", "why": "Inhaber geführt, gute schöne Weinauswahl für großes und kleines Geld", "ec": true, "addr": "Ackerstraße 49, 40233 Düsseldorf", "type": "Weinbar", "ig": "https://www.instagram.com/wyno.weinbar/", "web": "", "lat": 51.22667, "lon": 6.79991},
+    {"id": "kuerzer", "city": "Düsseldorf", "name": "Kürzer", "cat": "Go out", "hood": "Altstadt", "why": "Legendäre Altbiernächte", "ec": true, "addr": "Kurze Straße 20, 40213 Düsseldorf", "type": "Kneipe, Brauerei", "ig": "https://www.instagram.com/brauerei_kuerzer/", "web": "https://www.brauerei-kuerzer.de/", "lat": 51.22703, "lon": 6.77337},
+    {"id": "theqool", "city": "Düsseldorf", "name": "theqool", "cat": "Shop", "hood": "Carlstadt", "why": "Schöne Auswahl an Kleidung, Wohnung", "ec": true, "addr": "Haroldstraße 14, 40213 Düsseldorf", "type": "Concept Store", "ig": "https://www.instagram.com/theqool/", "web": "https://theqool.de/", "lat": 51.21929, "lon": 6.77166}
   ]
 }
