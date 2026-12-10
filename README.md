@@ -82,3 +82,7 @@ Adresse: https://larslt694.github.io/kleinod-web/
 ## Vor dem öffentlichen Start
 
 - Impressum und Datenschutzerklärung ergänzen (Pflicht für eine öffentliche Website in Deutschland). In die Datenschutzerklärung gehören die Kartenkacheln von OpenFreeMap, die Schriften von Google Fonts und das Skript von unpkg.com, weil dabei die IP-Adresse der Besucher an diese Dienste geht.
+
+## Zwischenspeicher
+
+GitHub Pages lässt Browser Dateien etwa 10 Minuten zwischenspeichern. Damit nach einer Änderung keine alte und neue Dateien gemischt werden, hängen CSS und JavaScript in `index.html` und `karte.html` mit `?v=…` an. Nach Änderungen an diesen Dateien die Zahl überall gleich erhöhen. Die Daten (`data/*.json`) werden ohnehin jedes Mal frisch geladen.
