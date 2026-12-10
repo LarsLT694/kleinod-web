@@ -108,7 +108,38 @@ function renderChips() {
   }).join('');
 }
 // Link zum Vorschlagsformular, mit der Stadt als Parameter; ohne eingetragenen Link kein Knopf
-const suggestLink = () => SUGGEST ? `<a href="${esc(SUGGEST + (SUGGEST.includes('?') ? '&' : '?') + 'stadt=' + encodeURIComponent(city))}" target="_blank" rel="noopener">Ort vorschlagen</a>` : '';
+const suggestLink = () => SUGGEST ? `<a data-suggest href="${esc(SUGGEST + (SUGGEST.includes('?') ? '&' : '?') + 'stadt=' + encodeURIComponent(city))}" target="_blank" rel="noopener">Ort vorschlagen</a>` : '';
+// ---------- Eigene Vorschläge: Code im Browser, Status in data/submissions.json ----------
+let mine = store.get('kleinod-mine', []), subs = null; // mine: [{code, city, date}]
+const STATUS = {eingereicht: 'Eingereicht', angenommen: 'Angenommen', abgelehnt: 'Abgelehnt'};
+function newCode() { // 6 Zeichen ohne verwechselbare wie 0/O, 1/I
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(6));
+  return Array.from(r, x => abc[x % abc.length]).join('');
+}
+function renderMine() {
+  if (!mine.length) { $('mine').innerHTML = ''; return; }
+  if (!subs) {
+    subs = {};
+    fetch('data/submissions.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {items: []}).catch(() => ({items: []}))
+      .then(d => { (d.items || []).forEach(s => { subs[s.code] = s; }); renderMine(); });
+  }
+  $('mine').innerHTML = `<h3>Deine Vorschläge</h3><ul>${mine.slice().reverse().map(m => {
+    const s = subs[m.code], st = s && STATUS[s.status] ? s.status : 'eingereicht';
+    const text = s && s.besucht ? (st === 'angenommen' ? 'Besucht und angenommen' : st === 'abgelehnt' ? 'Besucht, leider abgelehnt' : 'Besucht, Entscheidung folgt') : STATUS[st];
+    return `<li><span><b>${esc(s && s.name || 'Vorschlag')}</b><span>${esc(m.city)} · ${new Date(m.date).toLocaleDateString('de-DE')} · Code ${esc(m.code)}</span></span>
+      <em data-st="${st}">${text}</em>${st === 'angenommen' && s.place ? `<a href="#${esc(s.place)}">Ansehen</a>` : ''}${!s ? `<button type="button" data-remove="${esc(m.code)}" aria-label="Vorschlag ${esc(m.code)} entfernen">Entfernen</button>` : ''}</li>`;
+  }).join('')}</ul><p class="hint">Nicht abgeschickt? Dann entferne den Eintrag. Deine Vorschläge sind nur auf diesem Gerät gespeichert.</p>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-suggest]');
+  if (a) { // Code an Tally mitgeben und hier merken
+    const code = newCode();
+    a.href = a.href.replace(/&code=[^&]*$/, '') + '&code=' + code;
+    mine.push({code, city, date: new Date().toISOString()}); store.set('kleinod-mine', mine); renderMine();
+  }
+  const rm = e.target.closest('[data-remove]');
+  if (rm) { mine = mine.filter(m => m.code !== rm.dataset.remove); store.set('kleinod-mine', mine); renderMine(); }
+});
 function renderList() {
   const items = shown();
   $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr schon einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
@@ -428,6 +459,7 @@ function start(data) {
   CATS = data.categories;
   CITIES = data.cities;
   SUGGEST = data.suggest || '';
+  renderMine();
   ALL = data.places.map(p => Object.assign({}, p));
   $('city').innerHTML = CITIES.map(c => `<option>${esc(c.id)}</option>`).join('');
   setCity(store.get('kleinod-city', CITIES[0].id));

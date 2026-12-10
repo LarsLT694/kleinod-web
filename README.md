@@ -36,6 +36,24 @@ Die Nummer auf der Karte ergibt sich aus der Reihenfolge in der Datei, je Stadt 
 
 Den Link zum Vorschlagsformular (Tally) trägst du oben in `data/places.json` bei `suggest` ein, z. B. `"suggest": "https://tally.so/r/abc123"`. Solange dort `""` steht, ist der Knopf „Ort vorschlagen“ ausgeblendet. Die Seite hängt die gewählte Stadt als `?stadt=Köln` an den Link.
 
+### Vorschläge und ihr Status
+
+Beim Klick auf „Ort vorschlagen“ bekommt jeder Vorschlag einen Code (z. B. `K7Q4M2`). Die Seite gibt ihn an Tally weiter (`?code=…`); dafür braucht das Formular ein verstecktes Feld (Hidden field) mit dem Namen `code`. Unter „Deine Vorschläge“ sieht die Person ihre Codes mit Status.
+
+Ohne Eintrag gilt ein Vorschlag als „Eingereicht“. Sobald du entschieden hast, trägst du ihn in `data/submissions.json` ein:
+
+```json
+{"items": [
+  {"code": "K7Q4M2", "name": "Café Beispiel", "status": "angenommen", "besucht": true, "place": "cafebeispiel"}
+]}
+```
+
+- `status`: `eingereicht`, `angenommen` oder `abgelehnt`
+- `besucht`: `true`, wenn du vor Ort warst. Ergibt „Besucht und angenommen“ oder „Besucht, leider abgelehnt“
+- `place`: optional, die `id` des neuen Ortes. Dann erscheint ein Link „Ansehen“
+
+Die Datei ist öffentlich. Trag dort nur Code, Ortsname und Status ein, nie Namen oder E-Mails der Einsender.
+
 Eine neue Stadt kommt in die Liste `cities` oben in `data/places.json`, mit Name und Koordinaten der Stadtmitte (`lat`, `lon`). Danach steht sie in der Auswahl im Titel.
 
 ## Veröffentlichung

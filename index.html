@@ -95,6 +95,18 @@ button,input{font:inherit;color:inherit}
 .suggest:not(:empty){padding:16px 20px 4px;border-top:1px solid var(--line)}
 .suggest p{margin:0 0 10px;font-weight:600}
 .suggest .links{margin:0}
+.mine:not(:empty){padding:16px 20px 4px}
+.mine h3{margin:0 0 6px;font-size:1rem}
+.mine ul{list-style:none;margin:0;padding:0}
+.mine li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine li>span{flex:1 1 12rem}
+.mine li b{display:block;font-weight:600}
+.mine li span span{display:block;color:var(--quiet);font-size:.875rem}
+.mine em{font-style:normal;font-size:.875rem;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mine em[data-st=angenommen]{background:color-mix(in srgb,#13867a 18%,transparent)}
+.mine em[data-st=abgelehnt]{background:color-mix(in srgb,#b3263e 14%,transparent)}
+.mine a,.mine button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;font:inherit;font-size:.875rem;font-weight:600;color:var(--quiet);cursor:pointer}
+.mine .hint{margin:8px 0 0;color:var(--quiet);font-size:.8125rem}
 .empty-links{margin:0;padding:0 20px 16px}
 .empty{padding:16px 20px;color:var(--quiet);margin:0}
 .msg{margin:10px 20px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:0.875rem}
@@ -153,6 +165,7 @@ button,input{font:inherit;color:inherit}
       <div class="listhead"><span id="listTitle">Alle Orte</span></div>
       <ul class="list" id="list"></ul>
       <div class="suggest" id="suggest"></div>
+      <section class="mine" id="mine" aria-live="polite"></section>
       <p class="note">Entfernungen sind Luftlinie, die Gehzeit ist geschätzt. Dein Standort bleibt auf deinem Gerät. Kartendaten © OpenStreetMap-Mitwirkende, Karte von OpenFreeMap.</p>
     </div>
   </aside>
