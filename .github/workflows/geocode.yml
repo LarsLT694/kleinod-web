@@ -1,0 +1,32 @@
+# Füllt fehlende Koordinaten, sobald data/places.json geändert wurde (z. B. über Pages CMS).
+name: Koordinaten ergänzen
+on:
+  push:
+    branches: [main]
+    paths: [data/places.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: geocode
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/geocode.mjs
+      - name: Speichern
+        if: always()
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Koordinaten aus Adressen ergänzt"
+          git pull -q --rebase && git push -q
+          # Sicherheitshalber: Pushes dieses Workflows lösen die Seiten-Veröffentlichung evtl. nicht selbst aus.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -9,7 +9,7 @@ const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 let data, city, map = null, dots = [];
 
 function render() {
-  const ps = data.places.filter(p => p.city === city);
+  const ps = data.places.filter(p => p.city === city && hasPos(p));
   const cats = data.categories.filter(c => ps.some(p => p.cat === c.id));
   document.title = 'Kleinod ' + city; $('cityName').textContent = city; $('city').value = city;
   $('catsSec').hidden = !cats.length;

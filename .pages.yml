@@ -82,14 +82,12 @@ content:
             type: string
           - name: lat
             label: Breitengrad (lat)
-            description: In Google Maps auf den Ort rechtsklicken, die erste Zahl.
+            description: Leer lassen, wird nach dem Speichern aus der Adresse ergänzt. Nur von Hand eintragen, wenn die Position nicht stimmt.
             type: number
-            required: true
           - name: lon
             label: Längengrad (lon)
-            description: Die zweite Zahl.
+            description: Leer lassen, wie oben.
             type: number
-            required: true
 
   - name: vorschlaege
     label: Vorschläge

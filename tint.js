@@ -25,3 +25,6 @@ function kleinodTint(map) {
     set(id, 'text-color', '#5b6670'); set(id, 'text-halo-color', '#f6f4ee');
   });
 }
+
+// Orte ohne Koordinaten (gerade neu angelegt, Workflow läuft noch) bleiben unsichtbar.
+const hasPos = p => typeof p.lat === 'number' && typeof p.lon === 'number';

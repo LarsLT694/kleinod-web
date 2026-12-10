@@ -435,7 +435,7 @@ function start(data) {
   CITIES = data.cities;
   SUGGEST = data.suggest || '';
   renderMine();
-  ALL = data.places.map(p => Object.assign({}, p));
+  ALL = data.places.filter(hasPos).map(p => Object.assign({}, p));
   $('city').innerHTML = CITIES.map(c => `<option>${esc(c.id)}</option>`).join('');
   setCity(store.get('kleinod-city', CITIES[0].id));
   filter = new URLSearchParams(location.search).get('f') || store.get('kleinod-filter', 'Alle');
