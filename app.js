@@ -11,6 +11,7 @@ const store = {
 };
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const WIDE = matchMedia('(min-width: 761px)');
+const DARK = matchMedia('(prefers-color-scheme: dark)');
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 
 // ---------- Physik: Federn (Damping/Response wie bei Apple), Momentum, Gummiband ----------
@@ -136,6 +137,15 @@ let meMarker = null;
 
 function tintStyle() {
   const set = (id, prop, val) => { try { if (map.getLayer(id)) map.setPaintProperty(id, prop, val); } catch (e) {} };
+  if (DARK.matches) { // alle Ebenen nach Typ umfärben, sonst bleiben helle Reste
+    map.getStyle().layers.forEach(l => {
+      if (l.type === 'background') set(l.id, 'background-color', '#141c24');
+      else if (l.type === 'fill') { set(l.id, 'fill-color', /water/.test(l.id) ? '#1c3347' : /park|wood/.test(l.id) ? '#1b2a22' : /building/.test(l.id) ? '#1f2934' : '#18212a'); set(l.id, 'fill-outline-color', '#141c24'); }
+      else if (l.type === 'line') set(l.id, 'line-color', /water/.test(l.id) ? '#1c3347' : /casing/.test(l.id) ? '#141c24' : /highway_(major|motorway)/.test(l.id) ? '#34414f' : '#28323d');
+      else if (l.type === 'symbol') { set(l.id, 'text-color', /water/.test(l.id) ? '#7f9cc0' : '#9aa7b2'); set(l.id, 'text-halo-color', '#141c24'); }
+    });
+    return;
+  }
   set('background', 'background-color', '#f6f4ee');
   set('water', 'fill-color', '#9cc5e1');
   set('waterway', 'line-color', '#9cc5e1');
@@ -240,6 +250,7 @@ function layoutSheet() {
 }
 function setSnap(name, o) {
   sheetState.snap = name;
+  $('grab').setAttribute('aria-label', name === 'full' ? 'Liste verkleinern' : 'Liste vergrößern');
   sheet.classList.toggle('full', name === 'full' || WIDE.matches);
   if (name !== 'full') scroller.scrollTop = 0;
   if (!WIDE.matches) sh.to(sheetState.snaps[name], Object.assign({response: 0.3}, o));
@@ -271,7 +282,7 @@ function endSheet(e) {
   if (!sDrag || e.pointerId !== sDrag.id) return;
   const d = sDrag; sDrag = null;
   if (!d.moved) {
-    if (d.inHead && e.type === 'pointerup' && !e.target.closest('a, button')) {
+    if (d.inHead && e.type === 'pointerup' && !e.target.closest('a, button:not(#grab)')) {
       suppressClick = true;
       setSnap(sheetState.snap === 'peek' ? 'half' : sheetState.snap === 'half' ? 'full' : 'half');
     } else setSnap(sheetState.snap);
@@ -289,6 +300,9 @@ sheet.addEventListener('click', e => {
   suppressClick = false;
   if (e.target.closest('a, button')) { e.preventDefault(); e.stopPropagation(); }
 }, true);
+
+// Tastatur und VoiceOver: Griff antippen schaltet die Stufen wie beim Ziehen
+$('grab').addEventListener('click', () => setSnap(sheetState.snap === 'peek' ? 'half' : sheetState.snap === 'half' ? 'full' : 'half'));
 
 // ---------- Auswahl ----------
 function fixCurrent() { const items = shown(); if (items.length && !items.some(p => p.n === current)) current = items[0].n; }
@@ -399,6 +413,7 @@ function start(data) {
   });
   map.touchZoomRotate.disableRotation();
   map.on('style.load', tintStyle);
+  DARK.addEventListener('change', () => map.setStyle(STYLE_URL)); // Stil neu laden setzt helle Farben zurück; style.load färbt passend ein
   map.on('load', () => { $('status').hidden = true; });
   map.on('error', e => { if (!map.loaded()) $('status').textContent = 'Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.'; console.warn(e && e.error); });
   buildMarkers();
