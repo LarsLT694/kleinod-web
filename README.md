@@ -6,7 +6,7 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 
 | Datei | Inhalt |
 |---|---|
-| `index.html`, `landing.js` | Startseite: Seitenleiste mit Suche und Kategorien, Kartenvorschau, Orte als Kacheln |
+| `index.html`, `landing.js` | Startseite: Seitenleiste (am Telefon Menü) mit Suche und Kategorien, Kartenvorschau, Orte als Karten zum Merken |
 | `icons.js` | Kategorie-Symbole (Lucide, ISC-Lizenz) |
 | `karte.html`, `app.js` | Karte, Blatt, Filter, Suche, Merkliste, Standort und Entfernung |
 | `base.css`, `tint.js` | Gemeinsame Grundstile und Kartenfarben beider Seiten |

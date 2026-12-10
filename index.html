@@ -15,39 +15,63 @@
 <link rel="stylesheet" href="base.css">
 <style>
 body{margin:0}
-/* Telefon: alles untereinander; ab 900 px Seitenleiste links */
 .side{padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px) 0}
 .page{padding:0 max(4vw,16px) calc(env(safe-area-inset-bottom,0px) + 32px)}
 h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;font-weight:600}
 .tag{margin:6px 0 0;color:var(--quiet);font-weight:500}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .search{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--quiet)}
 .search svg{width:18px;height:18px;flex:none}
 .search input{flex:1;border:0;background:none;outline:none;color:var(--ink);font-size:max(1rem,16px)}
 .search:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.navhead{display:none}
-.cats{display:flex;gap:8px;overflow-x:auto;list-style:none;margin:12px calc(-1 * max(4vw,16px)) 0;padding:4px max(4vw,16px) 8px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats li{flex:none}
-.cats button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 16px 0 8px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;text-align:left}
-.cats button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.cats{list-style:none;margin:0;padding:0}
+.cats button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;cursor:pointer;text-align:left}
 .searching .preview,.searching .credit{display:none}
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+
+/* Telefon: Kategorien im gestaffelten Menü (Idee: React Bits „Staggered Menu“) */
+@media(max-width:899px){
+.menu-btn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(4vw,16px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 16px;border:0;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 2px 12px rgba(0,0,0,.12);font-weight:600;cursor:pointer}
+.menu-btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.menu-open .menu-btn svg{transform:rotate(45deg)}
+.menu-btn[hidden]{display:none}
+.menu-open{overflow:hidden}
+.side header{padding-right:7.5rem}
+.menu{position:fixed;inset:0;z-index:20;visibility:hidden;transition:visibility 0s .7s}
+.menu-open .menu{visibility:visible;transition-delay:0s}
+.menu .pre i,.menu .panel{position:absolute;inset:0;transform:translateX(100%);transition:transform .5s var(--ease)}
+.menu .pre i:first-child{background:var(--quiet);transition-delay:.12s}
+.menu .pre i:last-child{background:var(--ink);transition-delay:.06s}
+.menu .panel{overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 84px) max(6vw,24px) calc(env(safe-area-inset-bottom,0px) + 32px);background:var(--paper);transition-delay:0s}
+.menu-open .menu .pre i,.menu-open .menu .panel{transform:none}
+.menu-open .menu .pre i:first-child{transition-delay:0s}
+.menu-open .menu .pre i:last-child{transition-delay:.07s}
+.menu-open .menu .panel{transition-delay:.14s}
+.navhead{margin:0 0 12px;font:600 .875rem/1 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--quiet)}
+.cats li{overflow:hidden;padding:2px 4px;margin:0 -4px}
+.cats button{gap:14px;min-height:60px;padding:4px 0;color:var(--quiet);font:600 1.875rem/1.1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;transform:translateY(140%) rotate(8deg);transform-origin:0 100%;transition:transform .2s ease-in,color .15s}
+.cats .ic{width:2.25rem;height:2.25rem;border-radius:10px}
+.cats .ic svg{width:1.25rem;height:1.25rem}
+.cats button[aria-pressed=true]{color:var(--ink)}
+.menu-open .cats button{transform:none;transition:transform .9s var(--ease) calc(.3s + var(--i) * 60ms),color .15s}
+}
 @media(min-width:900px){
+.menu-btn,.menu .pre{display:none}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
 .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding:28px 16px;border-right:1px solid var(--line);background:var(--panel)}
 .side h1{padding:0 8px;font-size:1.75rem}
 .side .city{display:flex;width:max-content}
 .side .tag{padding:0 8px;font-size:.875rem}
 .search{margin-top:20px}
-.navhead{display:block;margin:28px 12px 6px;font:600 .8125rem/1 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--quiet)}
-.cats{flex-direction:column;gap:2px;margin:0;padding:0}
-.cats button{min-height:44px;padding:0 8px;border-radius:12px;background:none;box-shadow:none}
-.cats button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-weight:600}
+.navhead{margin:28px 12px 6px;font:600 .8125rem/1 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--quiet)}
+.cats{display:flex;flex-direction:column;gap:2px}
+.cats button{min-height:44px;padding:0 8px;border-radius:12px;font-size:.9375rem;font-weight:500}
+.cats button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,transparent);font-weight:600}
 .page{max-width:1240px;padding:28px 40px 48px}
 .preview{margin-top:0;height:clamp(320px,52vh,560px)}
 .searching .preview,.searching .credit{display:block}
-#spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));overflow:visible;margin:8px 0 0;padding:4px 0 0}
-#spots .spot{width:auto}
 }
+
 /* Kartenvorschau: ein großer Link zur Karte */
 .preview{position:relative;display:block;margin-top:20px;height:clamp(200px,38vh,360px);border-radius:20px;overflow:hidden;background:var(--line);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 #map{position:absolute;inset:0}
@@ -55,28 +79,46 @@ h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;font-weight:600}
 .preview .open svg{width:18px;height:18px}
 .dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 13px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif}
 .credit{margin:6px 2px 0;color:var(--quiet);font-size:.75rem}
-/* Reihen mit Kacheln, waagerecht zum Wischen */
+
+/* Orte als Karten (Idee: React Bits „Spotlight Card“) */
 section{margin-top:28px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 h2{margin:0;font-size:1.375rem;font-weight:600}
 .sechead a{font-weight:600;color:var(--quiet);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px calc(-1 * max(4vw,16px)) 0;padding:4px max(4vw,16px) 12px;scroll-padding-inline:max(4vw,16px);scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.tile{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:16px;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.08);text-decoration:none;transition:transform .1s ease-out}
-.cats button{transition:transform .1s ease-out}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tile:active,.cats button:active{transform:scale(.97)}
-.spot{width:15rem;overflow:hidden}
-.pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.spot .txt{padding:12px 14px 14px}
-.spot .hd{display:flex;align-items:center;gap:8px}
-.spot .num{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c);color:#fff;font-size:.8125rem;font-weight:600}
-.spot b{font-weight:600}
-.spot .meta{display:block;margin-top:2px;color:var(--quiet);font-size:.875rem}
-.spot .why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:.9375rem}
+#spots{display:grid;gap:12px;margin-top:8px}
+@media(min-width:600px){#spots{grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:16px}}
+.spot{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:20px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.16);transition:transform .12s ease-out}
+.spot:active{transform:scale(.98)}
+.spot .pin{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);font:600 1.125rem/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif}
+.spot .pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-top:16px;border-radius:14px}
+.spot h3{margin:16px 0 0;font:600 1.375rem/1.2 "Familjen Grotesk",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.spot h3 a{text-decoration:none}
+.spot h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.spot h3 a:focus-visible{outline:none}
+.spot:has(h3 a:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.spot .sub{margin:4px 0 0;color:var(--quiet);font-size:.9375rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags>span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:.8125rem;font-weight:500;line-height:1.2}
+.tags .ic{width:1rem;height:1rem;border-radius:4px}.tags .ic svg{width:.6875rem;height:.6875rem}
+.spot .why{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:14px 0 0}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:20px}
+.actions .go,.actions .save{display:flex;align-items:center;justify-content:center;height:48px;border:0;border-radius:24px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:.9375rem;font-weight:600}
+.actions .go{flex:1}
+.actions .save{position:relative;z-index:2;width:48px;cursor:pointer}
+.actions .save svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.actions .save[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.actions .save[aria-pressed=true] svg{fill:currentColor}
+/* Lichtschein folgt dem Mauszeiger, nur mit Maus */
+@media (hover:hover){
+.spot::before,.spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s}
+.spot::before{z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--ink) 6%,transparent),transparent 70%)}
+.spot::after{padding:1px;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--ink) 35%,transparent),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.spot:hover::before,.spot:hover::after{opacity:1}
+.actions .save:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.cats button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+}
 .empty{color:var(--quiet);margin:8px 0 0}
-@media (hover:hover){.tile:hover,.cats button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 5%,var(--panel))}}
-@media (prefers-reduced-motion:reduce){.tile,.cats button{transition:none}.tile:active,.cats button:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.spot,.menu .pre i,.menu .panel,.cats button,.menu-btn svg{transition:none!important}.spot:active{transform:none}.menu .pre{display:none}}
 </style>
 </head>
 <body>
@@ -87,9 +129,13 @@ h2{margin:0;font-size:1.375rem;font-weight:600}
     <p class="tag">Handverlesene Orte, von Lars kuratiert</p>
   </header>
   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="vh">Orte suchen</span><input id="q" type="search" placeholder="Suchen" autocomplete="off" enterkeyhint="search"></label>
-  <nav id="catsSec" aria-labelledby="catsTitle">
-    <h2 class="navhead" id="catsTitle">Kategorien</h2>
-    <ul class="cats" id="cats"></ul>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="catsSec"><span id="menuLabel">Kategorien</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <nav class="menu" id="catsSec" aria-labelledby="catsTitle">
+    <div class="pre" aria-hidden="true"><i></i><i></i></div>
+    <div class="panel">
+      <h2 class="navhead" id="catsTitle">Kategorien</h2>
+      <ul class="cats" id="cats"></ul>
+    </div>
   </nav>
 </aside>
 <main class="page">
@@ -100,7 +146,7 @@ h2{margin:0;font-size:1.375rem;font-weight:600}
   <p class="credit">Kartendaten © OpenStreetMap-Mitwirkende, Karte von OpenFreeMap.</p>
   <section aria-labelledby="spotsTitle">
     <div class="sechead"><h2 id="spotsTitle" aria-live="polite">Orte</h2><a id="toMap" href="karte.html">Auf der Karte</a></div>
-    <div class="row" id="spots"></div>
+    <div id="spots"></div>
   </section>
 </main>
 </div>
