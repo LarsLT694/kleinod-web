@@ -38,6 +38,7 @@ Unter „Vorschläge“ trägst du den Status eingereichter Orte ein. Die Felder
    | `type` | Art des Ortes |
    | `ig`, `web` | Links zu Instagram und Website, leer lassen mit `""` |
    | `img` | Optional: Foto, z. B. `img/wyno.jpg`. Datei in den Ordner `img` hochladen, am besten etwa 1200 px breit im Querformat 3:2. Nur eigene Fotos oder mit Erlaubnis |
+   | `hours`, `phone` | Öffnungszeiten (Tage mit `;` trennen, jeder Teil wird eine Zeile) und Telefon. Optional. Bei neuen Orten holt der Workflow sie aus OpenStreetMap, wenn dort ein Eintrag mit passendem Namen steht; leere Felder füllt er, eigene Einträge überschreibt er nie. Neu holen: Feld und Koordinaten leeren. |
    | `lat`, `lon` | Koordinaten. Leer lassen: Nach jedem Speichern ergänzt der Workflow „Koordinaten ergänzen“ (`.github/workflows/geocode.yml`) sie aus `addr` über OpenStreetMap, nach etwa einer Minute. Findet er eine Adresse nicht, schlägt er rot fehl und GitHub schickt eine Mail; dann Adresse korrigieren oder die Zahlen von Hand eintragen (Google Maps: Rechtsklick auf den Ort). Bis dahin ist der Ort nicht sichtbar. |
 
 3. Auf „Commit changes“ klicken. Nach etwa einer Minute ist der Ort online.

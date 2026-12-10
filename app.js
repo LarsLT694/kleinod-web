@@ -156,7 +156,10 @@ function renderDetail() {
     detailEl.innerHTML = `<div class="head"><h2>Keine Orte</h2></div><p class="empty">${msg}</p>${!PLACES.length && SUGGEST ? `<div class="links empty-links">${suggestLink()}</div>` : ''}`;
     return;
   }
-  const rows = [['Adresse', p.addr], p.type ? ['Art', p.type] : null, me ? ['Entfernung', fmtDist(p.dist) + ' zu Fuß'] : null].filter(Boolean);
+  const rows = [['Adresse', esc(p.addr)],
+    p.hours ? ['Geöffnet', esc(p.hours).replace(/;\s*/g, '<br>')] : null,
+    p.phone ? ['Telefon', `<a href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">${esc(p.phone)}</a>`] : null,
+    p.type ? ['Art', esc(p.type)] : null, me ? ['Entfernung', fmtDist(p.dist) + ' zu Fuß'] : null].filter(Boolean); // Werte schon escaped
   const isSaved = saved.has(p.id);
   const links = [
     `<a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(p.name + ', ' + p.addr)}" target="_blank" rel="noopener">Route</a>`,
@@ -168,7 +171,7 @@ function renderDetail() {
   detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
     <h2>${esc(p.name)}${p.ec ? '<span class="badge">Editor’s Choice</span>' : ''}</h2></div>
     <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}<p class="why">${esc(p.why)}</p>
-    <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+    <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>
     <div class="links">${links}</div>
     <div class="notes"><label for="note">Deine Notizen</label>
     <textarea id="note" rows="3" placeholder="Deine Eindrücke, was du gegessen oder entdeckt hast …">${esc(notes[p.id] || '')}</textarea>

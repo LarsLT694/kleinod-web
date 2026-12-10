@@ -80,6 +80,14 @@ content:
           - name: web
             label: Website
             type: string
+          - name: hours
+            label: Öffnungszeiten
+            description: Leer lassen, wird bei neuen Orten aus OpenStreetMap ergänzt, falls dort eingetragen. Tage mit Semikolon trennen, z. B. „Mo–Fr 09:00–18:00; Sa 10:00–14:00“.
+            type: string
+          - name: phone
+            label: Telefon
+            description: Leer lassen, wie Öffnungszeiten.
+            type: string
           - name: lat
             label: Breitengrad (lat)
             description: Leer lassen, wird nach dem Speichern aus der Adresse ergänzt. Nur von Hand eintragen, wenn die Position nicht stimmt.
