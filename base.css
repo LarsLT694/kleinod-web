@@ -9,6 +9,8 @@ h1,h2{letter-spacing:-.02em}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic{flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:8px;background:var(--c);color:#fff}
+.ic svg{width:1.0625rem;height:1.0625rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .city{position:relative;display:inline-flex;align-items:center;gap:.15em;padding:8px 0;margin:-8px 0;cursor:pointer;color:var(--quiet)}
 .city svg{width:.42em;height:.42em;margin-top:.12em}
 .city select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}

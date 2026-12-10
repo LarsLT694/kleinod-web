@@ -74,6 +74,8 @@ let saved = new Set(store.get('kleinod-saved', []));
 let visited = new Set(store.get('kleinod-visited', []));
 const notes = store.get('kleinod-notes', {}); // {id: Text}, nur auf diesem Gerät
 let me = null; // {lat, lon, acc}
+const FIXED_ICONS = {'Alle': 'layout-grid', 'Editor’s Choice': 'star', 'Merkliste': 'bookmark', 'Besucht': 'circle-check'};
+const iconFor = id => { const c = CATS.find(x => x.id === id) || {}; return catIcon(c.icon, c.color || NEUTRAL); };
 const catColor = id => (CATS.find(c => c.id === id) || {color: '#555'}).color;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 // Editor’s Choice nur als Filter, wenn er etwas aussortiert
@@ -95,17 +97,10 @@ const byN = n => PLACES.find(p => p.n === n);
 const chips = $('chips'), listEl = $('list'), detailEl = $('detail'), sheet = $('sheet'), scroller = $('scroller'), top = $('top'), locate = $('locate');
 
 // ---------- Panel / Blatt: Inhalt ----------
-function countFor(id) {
-  if (id === 'Alle') return PLACES.length;
-  if (id === 'Editor’s Choice') return PLACES.filter(p => p.ec).length;
-  if (id === 'Merkliste') return PLACES.filter(p => saved.has(p.id)).length;
-  if (id === 'Besucht') return PLACES.filter(p => visited.has(p.id)).length;
-  return PLACES.filter(p => p.cat === id).length;
-}
 function renderChips() {
   chips.innerHTML = OPTS().map(id => {
-    const c = CATS.find(x => x.id === id);
-    return `<button class="chip" type="button" data-f="${esc(id)}" aria-pressed="${id === filter}" style="--c:${c ? c.color : 'var(--ink)'}">${c ? '<i></i>' : ''}${esc(id)} <small>${countFor(id)}</small></button>`;
+    const c = CATS.find(x => x.id === id) || {icon: FIXED_ICONS[id], color: NEUTRAL};
+    return `<button class="chip" type="button" data-f="${esc(id)}" aria-pressed="${id === filter}">${catIcon(c.icon, c.color)}${esc(id)}</button>`;
   }).join('');
 }
 // Link zum Vorschlagsformular, mit der Stadt als Parameter; ohne eingetragenen Link kein Knopf
@@ -169,7 +164,7 @@ function renderDetail() {
     `<button type="button" id="save" aria-pressed="${isSaved}">${isSaved ? 'Gemerkt' : 'Merken'}</button>`,
     `<button type="button" id="visit" aria-pressed="${visited.has(p.id)}">${visited.has(p.id) ? 'Besucht' : 'War ich da'}</button>`
   ].join('');
-  detailEl.innerHTML = `<div class="head"><span class="cat" style="--c:${catColor(p.cat)}"><i></i>${esc(p.cat)} · ${esc(p.hood)}${p.ec ? ' · Editor’s Choice' : ''}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
+  detailEl.innerHTML = `<div class="head"><span class="cat">${iconFor(p.cat)}${esc(p.cat)} · ${esc(p.hood)}${p.ec ? ' · Editor’s Choice' : ''}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
     <h2>${esc(p.name)}</h2></div>
     <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}<p class="why">${esc(p.why)}</p>
     <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>

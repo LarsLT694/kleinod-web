@@ -25,15 +25,14 @@ html,body{margin:0;height:100%;overflow:hidden}
 .top h1 span{font-weight:500;color:var(--quiet)}
 .top p{margin:2px 0 0;color:var(--quiet);font-size:0.875rem;font-weight:500}
 .search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);width:min(100%,280px)}
+.search svg{width:18px;height:18px;flex:none;color:var(--quiet)}
 .search input{border:0;background:none;outline:none;width:100%;font-size:max(1rem,16px)}
 .search:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px max(3vw,16px) 12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;font-size:0.9375rem;font-weight:500;white-space:nowrap;transition:transform .1s ease-out}
+.chip{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;font-size:0.9375rem;font-weight:500;white-space:nowrap;transition:transform .1s ease-out}
 .chip:active,.links a:active,.links button:active,.list button:active,.locate:active{transform:scale(.96)}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
 .chip[aria-pressed=true]{background:var(--sel);color:var(--bg)}
-.chip small{font-size:0.8125rem;opacity:.7}
 /* Pins */
 .marker{width:48px;height:48px;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
 .marker .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font:600 16px/1 "Familjen Grotesk",-apple-system,system-ui,sans-serif;will-change:transform}
@@ -56,7 +55,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .scroller{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--safe-b)}
 .head{padding:16px 20px 4px}
 .head .cat{display:inline-flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600}
-.head .cat i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.head .ic{width:1.375rem;height:1.375rem;border-radius:6px}.head .ic svg{width:.875rem;height:.875rem}
 .head .dist{color:var(--quiet);font-weight:500}
 .head h2{margin:4px 0 0;font-size:1.875rem;line-height:1.08;font-weight:600}
 .body{padding:4px 20px 18px;border-bottom:1px solid var(--line)}
@@ -138,7 +137,7 @@ html,body{margin:0;height:100%;overflow:hidden}
         <h1><a class="home" href="./">Kleinod</a> <label class="city"><span id="cityName">Düsseldorf</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="city" aria-label="Stadt wählen"><option>Düsseldorf</option></select></label></h1>
         <p><span class="tag">Handverlesene Orte, von Lars kuratiert · </span><span id="count"></span></p>
       </div>
-      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ort oder Viertel suchen" aria-label="Ort oder Viertel suchen" autocomplete="off"></label>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Ort oder Viertel suchen" aria-label="Ort oder Viertel suchen" autocomplete="off"></label>
     </div>
     <nav class="chips" id="chips" aria-label="Kategorien"></nav>
   </header>
@@ -160,6 +159,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="tint.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

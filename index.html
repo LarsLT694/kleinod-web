@@ -28,10 +28,8 @@ h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;font-weight:600}
 .cats{display:flex;gap:8px;overflow-x:auto;list-style:none;margin:12px calc(-1 * max(4vw,16px)) 0;padding:4px max(4vw,16px) 8px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cats li{flex:none}
-.cats button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;text-align:left}
+.cats button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 16px 0 8px;border:0;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;text-align:left}
 .cats button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
-.cats i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,var(--quiet))}
-.cats small{margin-left:auto;font-size:.8125rem;opacity:.7;font-variant-numeric:tabular-nums}
 .searching .preview,.searching .credit{display:none}
 @media(min-width:900px){
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
@@ -42,7 +40,7 @@ h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;font-weight:600}
 .search{margin-top:20px}
 .navhead{display:block;margin:28px 12px 6px;font:600 .8125rem/1 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--quiet)}
 .cats{flex-direction:column;gap:2px;margin:0;padding:0}
-.cats button{min-height:40px;padding:0 12px;border-radius:10px;background:none;box-shadow:none}
+.cats button{min-height:44px;padding:0 8px;border-radius:12px;background:none;box-shadow:none}
 .cats button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-weight:600}
 .page{max-width:1240px;padding:28px 40px 48px}
 .preview{margin-top:0;height:clamp(320px,52vh,560px)}
@@ -108,6 +106,7 @@ h2{margin:0;font-size:1.375rem;font-weight:600}
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="tint.js"></script>
+<script src="icons.js"></script>
 <script src="landing.js"></script>
 </body>
 </html>

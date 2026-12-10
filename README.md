@@ -6,7 +6,8 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 
 | Datei | Inhalt |
 |---|---|
-| `index.html`, `landing.js` | Startseite: Kartenvorschau, Kategorien und Orte als Kacheln |
+| `index.html`, `landing.js` | Startseite: Seitenleiste mit Suche und Kategorien, Kartenvorschau, Orte als Kacheln |
+| `icons.js` | Kategorie-Symbole (Lucide, ISC-Lizenz) |
 | `karte.html`, `app.js` | Karte, Blatt, Filter, Suche, Merkliste, Standort und Entfernung |
 | `base.css`, `tint.js` | Gemeinsame Grundstile und Kartenfarben beider Seiten |
 | `data/places.json` | Die Orte und Kategorien |
@@ -18,7 +19,7 @@ Die Website besteht aus drei Dateien und braucht keinen Server und keinen Build-
 3. Links „Orte“ öffnen. Jeder Ort ist ein Formular; „Foto“ lädt ein Bild in den Ordner `img` hoch.
 4. Speichern. Das ist ein Commit, nach etwa einer Minute ist die Seite aktuell.
 
-Unter „Vorschläge“ trägst du den Status eingereichter Orte ein. Die Felder stehen in `.pages.yml`; eine neue Stadt oder Kategorie muss dort in der Auswahlliste ergänzt werden.
+Unter „Vorschläge“ trägst du den Status eingereichter Orte ein. Die Felder stehen in `.pages.yml`; eine neue Stadt oder Kategorie muss dort in der Auswahlliste ergänzt werden. Eine neue Kategorie bekommt in `data/places.json` unter `categories` außerdem `"icon"`, einen der Namen oben in `icons.js` (fehlt er, erscheint eine Stecknadel).
 
 ## Einen Ort hinzufügen oder ändern
 

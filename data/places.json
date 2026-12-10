@@ -6,12 +6,12 @@
     {"id": "Köln", "lat": 50.9375, "lon": 6.9603}
   ],
   "categories": [
-    {"id": "Shop", "color": "#13867a"},
-    {"id": "Coffee", "color": "#a8741a"},
-    {"id": "Be inspired", "color": "#7b4fc4"},
-    {"id": "Eat & Drink", "color": "#d0661a"},
-    {"id": "Drink", "color": "#b3263e"},
-    {"id": "Go out", "color": "#c2187a"}
+    {"id": "Shop", "icon": "shopping-bag", "color": "#13867a"},
+    {"id": "Coffee", "icon": "coffee", "color": "#a8741a"},
+    {"id": "Be inspired", "icon": "palette", "color": "#7b4fc4"},
+    {"id": "Eat & Drink", "icon": "utensils", "color": "#d0661a"},
+    {"id": "Drink", "icon": "wine", "color": "#b3263e"},
+    {"id": "Go out", "icon": "moon", "color": "#c2187a"}
   ],
   "places": [
     {"id": "chic", "city": "Düsseldorf", "name": "chic cuisine&bar", "cat": "Eat & Drink", "hood": "Flingern", "why": "Small plates, gute Weinauswahl, Sharing concept", "ec": true, "addr": "Birkenstraße 49, 40233 Düsseldorf", "type": "Restaurant, Bar", "ig": "https://www.instagram.com/chic.duesseldorf/", "web": "https://chic-duesseldorf.de", "lat": 51.22701, "lon": 6.80267},

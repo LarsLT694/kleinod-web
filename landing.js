@@ -19,10 +19,8 @@ function render() {
   const ps = all.filter(p => (cat === 'Alle' || p.cat === cat) && hit(p));
   document.title = 'Kleinod ' + city; $('cityName').textContent = city; $('city').value = city;
   $('catsSec').hidden = !cats.length;
-  $('cats').innerHTML = [{id: 'Alle'}, ...cats].map(c => {
-    const n = c.id === 'Alle' ? all.length : all.filter(p => p.cat === c.id).length;
-    return `<li><button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}"${c.color ? ` style="--c:${c.color}"` : ''}><i></i>${esc(c.id)}<small>${n}<span class="vh"> ${n === 1 ? 'Ort' : 'Orte'}</span></small></button></li>`;
-  }).join('');
+  $('cats').innerHTML = [{id: 'Alle', icon: 'layout-grid', color: NEUTRAL}, ...cats].map(c =>
+    `<li><button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}">${catIcon(c.icon, c.color)}${esc(c.id)}</button></li>`).join('');
   $('layout').classList.toggle('searching', !!query);
   $('spotsTitle').textContent = query ? `${ps.length} Treffer` : cat === 'Alle' ? 'Orte' : cat;
   const href = 'karte.html' + (cat === 'Alle' ? '' : '?f=' + encodeURIComponent(cat));
