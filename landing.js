@@ -52,9 +52,9 @@ function render() {
       <span class="pin" aria-hidden="true">${p.n}</span>
       ${p.img ? `<img class="pic" src="${esc(p.img)}" alt="" loading="lazy">` : ''}
       <h3><a href="karte.html#${esc(p.id)}">${esc(p.name)}</a></h3>
-      <p class="sub">${esc(p.hood)}${p.type ? ' · ' + esc(p.type) : ''}</p>
+      <p class="sub">${esc([p.hood, p.type].filter(Boolean).join(' · '))}</p>
       <div class="tags"><span>${catIcon(cOf(p.cat).icon, color(p.cat))}${esc(p.cat)}</span>${p.ec ? '<span>Editor’s Choice</span>' : ''}</div>
-      <p class="why">${esc(p.why)}</p>
+      ${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}
       <div class="actions"><span class="go" aria-hidden="true">Auf der Karte</span>${saveBtn(p)}</div></article>`).join('')
     : `<p class="empty">${!all.length ? `In ${esc(city)} gibt es noch keine Orte.` : query ? `Nichts gefunden für „${esc(query)}“ in ${esc(city)}.` : 'Hier gibt es noch keine Orte.'}</p>`;
   if (!map) return;

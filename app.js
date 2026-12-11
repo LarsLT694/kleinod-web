@@ -141,7 +141,7 @@ function renderList() {
   $('suggest').innerHTML = SUGGEST && PLACES.length ? `<p>Kennt ihr einen Ort, der hier fehlt?</p><div class="links">${suggestLink()}</div>` : '';
   $('count').textContent = `${items.length} von ${PLACES.length} Orten`;
   $('listTitle').textContent = me ? 'Nach Entfernung' : 'Alle Orte';
-  listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc(p.cat)} · ${esc(p.hood)}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
+  listEl.innerHTML = items.map(p => `<li><button type="button" data-n="${p.n}" aria-current="${p.n === current}" style="--c:${catColor(p.cat)}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${esc([p.cat, p.hood].filter(Boolean).join(' · '))}${saved.has(p.id) ? ' · gemerkt' : ''}${visited.has(p.id) ? ' · besucht' : ''}</span></span>${me ? `<em>${fmtDist(p.dist)}</em>` : ''}</button></li>`).join('');
 }
 function renderDetail() {
   const p = shown().find(x => x.n === current);
@@ -164,9 +164,9 @@ function renderDetail() {
     `<button type="button" id="save" aria-pressed="${isSaved}">${isSaved ? 'Gemerkt' : 'Merken'}</button>`,
     `<button type="button" id="visit" aria-pressed="${visited.has(p.id)}">${visited.has(p.id) ? 'Besucht' : 'War ich da'}</button>`
   ].join('');
-  detailEl.innerHTML = `<div class="head"><span class="cat">${iconFor(p.cat)}${esc(p.cat)} · ${esc(p.hood)}${p.ec ? ' · Editor’s Choice' : ''}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
+  detailEl.innerHTML = `<div class="head"><span class="cat">${iconFor(p.cat)}${esc([p.cat, p.hood].filter(Boolean).join(' · '))}${p.ec ? ' · Editor’s Choice' : ''}${me ? ` <span class="dist">· ${fmtDist(p.dist)}</span>` : ''}</span>
     <h2>${esc(p.name)}</h2></div>
-    <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}<p class="why">${esc(p.why)}</p>
+    <div class="body">${p.img ? `<img class="photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}
     <dl class="meta">${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl>
     <div class="links">${links}</div>
     <div class="notes"><label for="note">Deine Notizen</label>

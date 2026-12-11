@@ -27,6 +27,8 @@ export const deHours = s => s === '24/7' ? 'Rund um die Uhr' :
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   for (const p of missing) {
+    // Ohne Adresse bleibt der Ort unsichtbar, bis sie in Pages CMS nachgetragen ist.
+    if (!p.addr) { console.log(`::warning::Keine Adresse: ${p.name}. Ort bleibt ausgeblendet.`); continue; }
     const q = p.addr.includes(p.city) ? p.addr : `${p.addr}, ${p.city}`;
     const hits = await search(q, 10);
     if (!hits[0]) {

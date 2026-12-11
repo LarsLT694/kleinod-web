@@ -52,11 +52,9 @@ content:
           - name: hood
             label: Viertel
             type: string
-            required: true # die Seite zeigt den Wert immer an
           - name: why
             label: Warum hier
             type: text
-            required: true # die Seite zeigt den Wert immer an
           - name: ec
             label: Editor’s Choice
             type: boolean
@@ -69,8 +67,8 @@ content:
               maxsize: 2MB
           - name: addr
             label: Adresse
+            description: Ohne Adresse bleibt der Ort auf der Seite ausgeblendet.
             type: string
-            required: true # die Seite zeigt den Wert immer an
           - name: type
             label: Art
             type: string
