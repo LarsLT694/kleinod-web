@@ -29,7 +29,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const p of missing) {
     // Ohne Adresse bleibt der Ort unsichtbar, bis sie in Pages CMS nachgetragen ist.
     if (!p.addr) { console.log(`::warning::Keine Adresse: ${p.name}. Ort bleibt ausgeblendet.`); continue; }
-    const q = p.addr.includes(p.city) ? p.addr : `${p.addr}, ${p.city}`;
+    // Zusätze wie „79/Im Hinterhof“ oder „(2. OG)“ findet Nominatim nicht; nur für die Suche weglassen.
+    const a = p.addr.replace(/\s*\/[^,]*/, '').replace(/\s*\([^)]*\)/g, '');
+    const q = a.includes(p.city) ? a : `${a}, ${p.city}`;
     const hits = await search(q, 10);
     if (!hits[0]) {
       failed.push(p);

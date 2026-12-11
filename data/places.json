@@ -889,7 +889,9 @@
       "why": "",
       "ec": false,
       "addr": "Ackerstraße 79/Im Hinterhof, 40233 Düsseldorf",
-      "web": ""
+      "web": "",
+      "lat": 51.2278,
+      "lon": 6.80232
     },
     {
       "name": "Smoke BBQ",
