@@ -2,23 +2,156 @@
   "updated": "2026-12-10",
   "suggest": "https://tally.so/r/OQADl8",
   "cities": [
-    {"id": "Düsseldorf", "lat": 51.2277, "lon": 6.7735},
-    {"id": "Köln", "lat": 50.9375, "lon": 6.9603}
+    {
+      "id": "Düsseldorf",
+      "lat": 51.2277,
+      "lon": 6.7735
+    },
+    {
+      "id": "Köln",
+      "lat": 50.9375,
+      "lon": 6.9603
+    }
   ],
   "categories": [
-    {"id": "Shop", "icon": "shopping-bag", "color": "#13867a"},
-    {"id": "Coffee", "icon": "coffee", "color": "#a8741a"},
-    {"id": "Be inspired", "icon": "palette", "color": "#7b4fc4"},
-    {"id": "Eat & Drink", "icon": "utensils", "color": "#d0661a"},
-    {"id": "Drink", "icon": "wine", "color": "#b3263e"},
-    {"id": "Go out", "icon": "moon", "color": "#c2187a"}
+    {
+      "id": "Shop",
+      "icon": "shopping-bag",
+      "color": "#13867a"
+    },
+    {
+      "id": "Coffee",
+      "icon": "coffee",
+      "color": "#a8741a"
+    },
+    {
+      "id": "Be inspired",
+      "icon": "palette",
+      "color": "#7b4fc4"
+    },
+    {
+      "id": "Eat & Drink",
+      "icon": "utensils",
+      "color": "#d0661a"
+    },
+    {
+      "id": "Drink",
+      "icon": "wine",
+      "color": "#b3263e"
+    },
+    {
+      "id": "Go out",
+      "icon": "moon",
+      "color": "#c2187a"
+    }
   ],
   "places": [
-    {"id": "chic", "city": "Düsseldorf", "name": "chic cuisine&bar", "cat": "Eat & Drink", "hood": "Flingern", "why": "Small plates, gute Weinauswahl, Sharing concept", "ec": true, "addr": "Birkenstraße 49, 40233 Düsseldorf", "type": "Restaurant, Bar", "ig": "https://www.instagram.com/chic.duesseldorf/", "web": "https://chic-duesseldorf.de", "lat": 51.22701, "lon": 6.80267},
-    {"id": "velvet", "city": "Düsseldorf", "name": "Velvet", "cat": "Coffee", "hood": "Stadtmitte", "why": "Schönes Café, Düsseldorfer Legende, Apfelpfannkuchen & Griechischer Bergtee", "ec": true, "addr": "Stresemannstraße 8, 40210 Düsseldorf", "type": "Café, Cocktailbar", "ig": "https://www.instagram.com/velvet__collective/", "web": "https://www.velvetcollective.com/", "hours": "So, Di, Do 10:00–18:00; Mi, Fr–Sa 10:00–00:00", "lat": 51.22157, "lon": 6.78398},
-    {"id": "kunstpalast", "city": "Düsseldorf", "name": "Kunstpalast", "cat": "Be inspired", "hood": "Pempelfort", "why": "Kunst", "ec": true, "addr": "Ehrenhof 4-5, 40479 Düsseldorf", "type": "Kunstmuseum, Galerie", "ig": "https://www.instagram.com/kunstpalast/", "web": "https://www.kunstpalast.de/", "hours": "Mo geschlossen; Di–So 11:00–18:00; Do 11:00–21:00", "phone": "+49 211 56642100", "lat": 51.23499, "lon": 6.77289},
-    {"id": "wyno", "city": "Düsseldorf", "name": "Wyno Bar", "cat": "Drink", "hood": "Flingern", "why": "Inhaber geführt, gute schöne Weinauswahl für großes und kleines Geld", "ec": true, "addr": "Ackerstraße 49, 40233 Düsseldorf", "type": "Weinbar", "ig": "https://www.instagram.com/wyno.weinbar/", "web": "", "lat": 51.22667, "lon": 6.79991},
-    {"id": "kuerzer", "city": "Düsseldorf", "name": "Kürzer", "cat": "Go out", "hood": "Altstadt", "why": "Legendäre Altbiernächte", "ec": true, "addr": "Kurze Straße 20, 40213 Düsseldorf", "type": "Kneipe, Brauerei", "ig": "https://www.instagram.com/brauerei_kuerzer/", "web": "https://www.brauerei-kuerzer.de/", "hours": "So–Do 15:00–01:00, Fr 15:00–03:00, Sa 12:00–03:00", "phone": "+49 211 322696", "lat": 51.22703, "lon": 6.77337},
-    {"id": "theqool", "city": "Düsseldorf", "name": "theqool", "cat": "Shop", "hood": "Carlstadt", "why": "Schöne Auswahl an Kleidung, Wohnung", "ec": true, "addr": "Haroldstraße 14, 40213 Düsseldorf", "type": "Concept Store", "ig": "https://www.instagram.com/theqool/", "web": "https://theqool.de/", "lat": 51.21929, "lon": 6.77166}
+    {
+      "name": "chic cuisine&bar",
+      "id": "chic",
+      "city": "Düsseldorf",
+      "cat": "Eat & Drink",
+      "hood": "Flingern",
+      "why": "Small plates, gute Weinauswahl, Sharing concept",
+      "ec": true,
+      "addr": "Birkenstraße 49, 40233 Düsseldorf",
+      "type": "Restaurant, Bar",
+      "ig": "https://www.instagram.com/chic.duesseldorf/",
+      "web": "https://chic-duesseldorf.de",
+      "lat": 51.22701,
+      "lon": 6.80267
+    },
+    {
+      "name": "Velvet",
+      "id": "velvet",
+      "city": "Düsseldorf",
+      "cat": "Coffee",
+      "hood": "Stadtmitte",
+      "why": "Schönes Café, Düsseldorfer Legende, Apfelpfannkuchen & Griechischer Bergtee",
+      "ec": true,
+      "addr": "Stresemannstraße 8, 40210 Düsseldorf",
+      "type": "Café, Cocktailbar",
+      "ig": "https://www.instagram.com/velvet__collective/",
+      "web": "https://www.velvetcollective.com/",
+      "hours": "So, Di, Do 10:00–18:00; Mi, Fr–Sa 10:00–00:00",
+      "lat": 51.22157,
+      "lon": 6.78398
+    },
+    {
+      "name": "Kunstpalast",
+      "id": "kunstpalast",
+      "city": "Düsseldorf",
+      "cat": "Be inspired",
+      "hood": "Pempelfort",
+      "why": "Kunst",
+      "ec": true,
+      "addr": "Ehrenhof 4-5, 40479 Düsseldorf",
+      "type": "Kunstmuseum, Galerie",
+      "ig": "https://www.instagram.com/kunstpalast/",
+      "web": "https://www.kunstpalast.de/",
+      "hours": "Mo geschlossen; Di–So 11:00–18:00; Do 11:00–21:00",
+      "phone": "+49 211 56642100",
+      "lat": 51.23499,
+      "lon": 6.77289
+    },
+    {
+      "name": "Wyno Bar",
+      "id": "wyno",
+      "city": "Düsseldorf",
+      "cat": "Drink",
+      "hood": "Flingern",
+      "why": "Inhaber geführt, gute schöne Weinauswahl für großes und kleines Geld",
+      "ec": true,
+      "addr": "Ackerstraße 49, 40233 Düsseldorf",
+      "type": "Weinbar",
+      "ig": "https://www.instagram.com/wyno.weinbar/",
+      "web": "",
+      "lat": 51.22667,
+      "lon": 6.79991
+    },
+    {
+      "name": "Kürzer",
+      "id": "kuerzer",
+      "city": "Düsseldorf",
+      "cat": "Go out",
+      "hood": "Altstadt",
+      "why": "Legendäre Altbiernächte",
+      "ec": true,
+      "addr": "Kurze Straße 20, 40213 Düsseldorf",
+      "type": "Kneipe, Brauerei",
+      "ig": "https://www.instagram.com/brauerei_kuerzer/",
+      "web": "https://www.brauerei-kuerzer.de/",
+      "hours": "So–Do 15:00–01:00, Fr 15:00–03:00, Sa 12:00–03:00",
+      "phone": "+49 211 322696",
+      "lat": 51.22703,
+      "lon": 6.77337
+    },
+    {
+      "name": "theqool",
+      "id": "theqool",
+      "city": "Düsseldorf",
+      "cat": "Shop",
+      "hood": "Carlstadt",
+      "why": "Schöne Auswahl an Kleidung, Wohnung",
+      "ec": true,
+      "addr": "Haroldstraße 14, 40213 Düsseldorf",
+      "type": "Concept Store",
+      "ig": "https://www.instagram.com/theqool/",
+      "web": "https://theqool.de/",
+      "lat": 51.21929,
+      "lon": 6.77166
+    },
+    {
+      "name": "Le Pré Wine Bar Düsseldorf",
+      "id": "lepre",
+      "city": "Düsseldorf",
+      "cat": "Drink",
+      "hood": "Bilk",
+      "why": "Sehr schöne Weinbar, ausgefallene Auswahl, sehr viele hochpreisige Weine.",
+      "ec": true,
+      "addr": "Bilker Allee 171B, 40217 Düsseldorf",
+      "type": "Weinbar",
+      "ig": "https://www.instagram.com/leprewinebardusseldorf"
+    }
   ]
 }
