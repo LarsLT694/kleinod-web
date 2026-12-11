@@ -395,9 +395,7 @@
       "hood": "Unterbilk",
       "why": "",
       "ec": false,
-      "addr": "Friedrichstraße 130, 40217 Düsseldorf-Stadtbezirk 3",
-      "lat": 51.21028,
-      "lon": 6.777
+      "addr": "Friedrichstraße 130, 40217 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "Carl Ferdinand Röstfabrik",
@@ -584,9 +582,7 @@
       "hood": "Friedrichstadt",
       "why": "",
       "ec": false,
-      "addr": "Keplerstraße 13, 40215 Düsseldorf-Stadtbezirk 3",
-      "lat": 51.21121,
-      "lon": 6.78417
+      "addr": "Keplerstraße 13, 40215 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "Jaenner Modern Coffee",
@@ -745,9 +741,7 @@
       "hood": "Bilk",
       "why": "",
       "ec": false,
-      "addr": "Brunnenstraße 12, 40223 Düsseldorf-Stadtbezirk 3",
-      "lat": 51.2072,
-      "lon": 6.77811
+      "addr": "Brunnenstraße 12, 40223 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "RAUM",
@@ -816,9 +810,7 @@
       "hood": "Derendorf",
       "why": "",
       "ec": false,
-      "addr": "Münsterstraße 26, 40477 Düsseldorf",
-      "lat": 51.24204,
-      "lon": 6.78341
+      "addr": "Münsterstraße 26, 40477 Düsseldorf"
     },
     {
       "name": "Rubens",
@@ -885,10 +877,11 @@
       "id": "shizen",
       "city": "Düsseldorf",
       "cat": "Eat & Drink",
-      "hood": "",
+      "hood": "Unterbilk",
       "why": "",
       "ec": false,
-      "addr": ""
+      "addr": "Ackerstraße 79/Im Hinterhof, 40233 Düsseldorf",
+      "web": ""
     },
     {
       "name": "Smoke BBQ",
