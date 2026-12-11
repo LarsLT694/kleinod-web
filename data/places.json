@@ -151,7 +151,9 @@
       "ec": true,
       "addr": "Bilker Allee 171B, 40217 Düsseldorf",
       "type": "Weinbar",
-      "ig": "https://www.instagram.com/leprewinebardusseldorf"
+      "ig": "https://www.instagram.com/leprewinebardusseldorf",
+      "lat": 51.21064,
+      "lon": 6.77717
     },
     {
       "name": "Mayers Daily",
@@ -162,7 +164,10 @@
       "why": "Hevorragender Lunchspot",
       "ec": false,
       "addr": "Rethelstraße 47, 40237 Düsseldorf-Stadtbezirk 2",
-      "web": "https://mayersdaily.chayns.site/"
+      "web": "https://mayersdaily.chayns.site/",
+      "lat": 51.23285,
+      "lon": 6.79818,
+      "phone": "+49 211 6887339"
     },
     {
       "name": "Sulbam",
@@ -173,7 +178,11 @@
       "why": "Authentisch koreanische Küche, tapas style",
       "ec": false,
       "addr": "Bismarckstraße 37, 40210 Düsseldorf-Stadtbezirk 1",
-      "ig": "https://www.instagram.com/sulbamduesseldorf/"
+      "ig": "https://www.instagram.com/sulbamduesseldorf/",
+      "lat": 51.22237,
+      "lon": 6.78506,
+      "hours": "Mo–Sa 18:00–02:00",
+      "phone": "+49 211 63950456"
     },
     {
       "name": "Sushi Matsumoto",
@@ -183,7 +192,9 @@
       "hood": "Heerdt",
       "why": "Spitzensushi als take away im griechischen Spezialitätensupermarkt. Preis-/Leistungssieger",
       "ec": true,
-      "addr": "Heesenstraße 90, 40549 Düsseldorf-Stadtbezirk 4"
+      "addr": "Heesenstraße 90, 40549 Düsseldorf-Stadtbezirk 4",
+      "lat": 51.22772,
+      "lon": 6.71167
     },
     {
       "name": "Oy Restaurant",
@@ -194,7 +205,9 @@
       "why": "Leckere Küche, schönes Lokal, gute Weine",
       "ec": false,
       "addr": "Friedrichstraße 115A, 40217 Düsseldorf",
-      "ig": "https://www.instagram.com/oy_dus"
+      "ig": "https://www.instagram.com/oy_dus",
+      "lat": 51.21056,
+      "lon": 6.77651
     }
   ]
 }
