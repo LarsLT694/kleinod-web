@@ -165,9 +165,9 @@
       "ec": false,
       "addr": "Rethelstraße 47, 40237 Düsseldorf-Stadtbezirk 2",
       "web": "https://mayersdaily.chayns.site/",
+      "phone": "+49 211 6887339",
       "lat": 51.23285,
-      "lon": 6.79818,
-      "phone": "+49 211 6887339"
+      "lon": 6.79818
     },
     {
       "name": "Sulbam",
@@ -179,10 +179,10 @@
       "ec": false,
       "addr": "Bismarckstraße 37, 40210 Düsseldorf-Stadtbezirk 1",
       "ig": "https://www.instagram.com/sulbamduesseldorf/",
-      "lat": 51.22237,
-      "lon": 6.78506,
       "hours": "Mo–Sa 18:00–02:00",
-      "phone": "+49 211 63950456"
+      "phone": "+49 211 63950456",
+      "lat": 51.22237,
+      "lon": 6.78506
     },
     {
       "name": "Sushi Matsumoto",
@@ -287,8 +287,8 @@
       "name": "Bauerngarten Benninghoven in Gerresheim",
       "id": "bauerngarten-benninghoven-in-gerresheim",
       "city": "Düsseldorf",
-      "cat": "Be inspired",
-      "hood": "Rath",
+      "cat": "Shop",
+      "hood": "Gerresheim",
       "why": "",
       "ec": false,
       "addr": "Bauenhäuser Weg, 40472 Düsseldorf",
@@ -548,10 +548,10 @@
       "name": "forum",
       "id": "forum",
       "city": "Düsseldorf",
-      "cat": "Be inspired",
+      "cat": "Eat & Drink",
       "hood": "Friedrichstadt",
       "why": "",
-      "ec": false,
+      "ec": true,
       "addr": "Jahnstraße 3, 40215 Düsseldorf",
       "type": "Theater",
       "web": "https://www.fft-duesseldorf.de/de/",
