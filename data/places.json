@@ -151,7 +151,9 @@
       "ec": true,
       "addr": "Bilker Allee 171B, 40217 Düsseldorf",
       "type": "Weinbar",
-      "ig": "https://www.instagram.com/leprewinebardusseldorf"
+      "ig": "https://www.instagram.com/leprewinebardusseldorf",
+      "lat": 51.21064,
+      "lon": 6.77717
     }
   ]
 }
