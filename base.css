@@ -1,4 +1,7 @@
 /* Gemeinsame Grundstile für Startseite und Karte */
+/* Überschriften-Schrift liegt im Repo, damit beim Laden keine Daten an Google gehen (Lizenz: fonts/OFL.txt) */
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/familjen-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161513);--ink:light-dark(#1f1b16,#efe9de);--quiet:light-dark(#5e554a,#aaa398);--line:light-dark(#e6e0d5,#2b2825);--paper:light-dark(#f7f4ee,#161513);--panel:light-dark(#ffffff,#1c1a18);--sel:light-dark(#1f1b16,#efe9de);--glass:light-dark(rgba(253,251,247,.74),rgba(28,26,24,.74));--me:#0a84ff;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--paper);color:var(--ink);font:1rem/1.55 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -15,3 +18,17 @@ button,input{font:inherit;color:inherit}
 .city svg{width:.42em;height:.42em;margin-top:.12em}
 .city select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
 .city:has(select:focus-visible){outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.back{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);transition:transform .1s ease-out}
+.back svg{width:22px;height:22px}
+.back:active{transform:scale(.94)}
+@media (hover:hover){.back:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}}
+@media (prefers-reduced-motion:reduce){.back{transition:none}.back:active{transform:none}}
+/* Rechtstexte */
+.legal{max-width:42rem;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(5vw,20px) calc(env(safe-area-inset-bottom,0px) + 48px)}
+.legal h1{margin:20px 0 8px;font-size:2rem;line-height:1.1;font-weight:600}
+.legal h2{margin:32px 0 8px;font-size:1.25rem;font-weight:600}
+.legal p,.legal li{line-height:1.6}
+.legal .muted{color:var(--quiet);font-size:.875rem}
+.legal mark{background:color-mix(in srgb,#d0661a 22%,transparent);color:inherit;border-radius:4px;padding:0 4px}
+.foot{margin-top:40px;color:var(--quiet);font-size:.875rem}
+.foot a{display:inline-flex;align-items:center;min-height:44px}

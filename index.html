@@ -9,10 +9,8 @@
 <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <!-- alte geteilte Links wie …/#wyno gehören zur Karte -->
 <script>if (location.hash.length > 1) location.replace('karte.html' + location.hash);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="base.css?v=2026121003">
+<link rel="stylesheet" href="vendor/maplibre-gl.css?v=4.7.1">
+<link rel="stylesheet" href="base.css?v=2026121101">
 <style>
 body{margin:0}
 .side{padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px) 0}
@@ -143,11 +141,12 @@ h2{margin:0;font-size:1.375rem;font-weight:600}
     <div class="sechead"><h2 id="spotsTitle" aria-live="polite">Orte</h2><a id="toMap" href="karte.html">Auf der Karte</a></div>
     <div id="spots"></div>
   </section>
+  <footer class="foot"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </main>
 </div>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="tint.js?v=2026121003"></script>
-<script src="icons.js?v=2026121003"></script>
-<script src="landing.js?v=2026121003"></script>
+<script src="vendor/maplibre-gl.js?v=4.7.1"></script>
+<script src="tint.js?v=2026121101"></script>
+<script src="icons.js?v=2026121101"></script>
+<script src="landing.js?v=2026121101"></script>
 </body>
 </html>
