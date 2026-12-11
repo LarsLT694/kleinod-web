@@ -151,9 +151,50 @@
       "ec": true,
       "addr": "Bilker Allee 171B, 40217 Düsseldorf",
       "type": "Weinbar",
-      "ig": "https://www.instagram.com/leprewinebardusseldorf",
-      "lat": 51.21064,
-      "lon": 6.77717
+      "ig": "https://www.instagram.com/leprewinebardusseldorf"
+    },
+    {
+      "name": "Mayers Daily",
+      "id": "mayers",
+      "city": "Düsseldorf",
+      "cat": "Eat & Drink",
+      "hood": "Düsseltal",
+      "why": "Hevorragender Lunchspot",
+      "ec": false,
+      "addr": "Rethelstraße 47, 40237 Düsseldorf-Stadtbezirk 2",
+      "web": "https://mayersdaily.chayns.site/"
+    },
+    {
+      "name": "Sulbam",
+      "id": "sulbam",
+      "city": "Düsseldorf",
+      "cat": "Eat & Drink",
+      "hood": "Stadtmitte",
+      "why": "Authentisch koreanische Küche, tapas style",
+      "ec": false,
+      "addr": "Bismarckstraße 37, 40210 Düsseldorf-Stadtbezirk 1",
+      "ig": "https://www.instagram.com/sulbamduesseldorf/"
+    },
+    {
+      "name": "Sushi Matsumoto",
+      "id": "matsumoto",
+      "city": "Düsseldorf",
+      "cat": "Eat & Drink",
+      "hood": "Heerdt",
+      "why": "Spitzensushi als take away im griechischen Spezialitätensupermarkt. Preis-/Leistungssieger",
+      "ec": true,
+      "addr": "Heesenstraße 90, 40549 Düsseldorf-Stadtbezirk 4"
+    },
+    {
+      "name": "Oy Restaurant",
+      "id": "oy",
+      "city": "Düsseldorf",
+      "cat": "Eat & Drink",
+      "hood": "Unterbilk",
+      "why": "Leckere Küche, schönes Lokal, gute Weine",
+      "ec": false,
+      "addr": "Friedrichstraße 115A, 40217 Düsseldorf",
+      "ig": "https://www.instagram.com/oy_dus"
     }
   ]
 }
