@@ -392,10 +392,10 @@
       "id": "cafe-paradise-2000",
       "city": "Düsseldorf",
       "cat": "Coffee",
-      "hood": "",
+      "hood": "Unterbilk",
       "why": "",
       "ec": false,
-      "addr": ""
+      "addr": "Friedrichstraße 130, 40217 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "Carl Ferdinand Röstfabrik",
@@ -579,10 +579,10 @@
       "id": "jae-restaurant",
       "city": "Düsseldorf",
       "cat": "Eat & Drink",
-      "hood": "",
+      "hood": "Friedrichstadt",
       "why": "",
       "ec": false,
-      "addr": ""
+      "addr": "Keplerstraße 13, 40215 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "Jaenner Modern Coffee",
@@ -738,10 +738,10 @@
       "id": "pretty-portal",
       "city": "Düsseldorf",
       "cat": "Be inspired",
-      "hood": "",
+      "hood": "Bilk",
       "why": "",
       "ec": false,
-      "addr": ""
+      "addr": "Brunnenstraße 12, 40223 Düsseldorf-Stadtbezirk 3"
     },
     {
       "name": "RAUM",
@@ -807,10 +807,10 @@
       "id": "rotkaeppchen-coffee-more",
       "city": "Düsseldorf",
       "cat": "Coffee",
-      "hood": "",
+      "hood": "Derendorf",
       "why": "",
       "ec": false,
-      "addr": ""
+      "addr": "Münsterstraße 26, 40477 Düsseldorf"
     },
     {
       "name": "Rubens",
